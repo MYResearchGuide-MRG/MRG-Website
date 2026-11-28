@@ -21,6 +21,7 @@ export const trackLabels: Record<Track, string> = {
 
 const codes = projectCodes(projects)
 export const awardCategories = [
+  { id: "grand", label: "Grand Champion" },
   { id: "main", label: "Main award" },
   { id: "special", label: "Special award" },
 ] as const

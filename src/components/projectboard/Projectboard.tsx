@@ -1,6 +1,7 @@
 import {
   useEffect,
   useId,
+  useMemo,
   useState,
   useSyncExternalStore,
   type ReactNode,
@@ -13,6 +14,7 @@ import {
   CalendarDays,
   ChevronDown,
   Cpu,
+  Crown,
   Dna,
   FlaskConical,
   Grid2X2,
@@ -20,7 +22,7 @@ import {
   Search,
   Sigma,
   SlidersHorizontal,
-  Sparkles,
+  Star,
   Trophy,
   Users,
   X,
@@ -40,6 +42,9 @@ import {
   type Track,
 } from "./data"
 import { PublishedCover } from "./PublishedCover"
+import { archiveProjectAwards } from "./archive-awards"
+import { compareAwardPriority } from "./award-priority"
+import { AwardBadges } from "./AwardBadges"
 import { ProjectDetail } from "./ProjectDetail"
 import { paginate } from "./pagination"
 import { overviewError } from "./overview"
@@ -73,6 +78,7 @@ function subscribe(callback: () => void) {
   return () => window.removeEventListener("hashchange", callback)
 }
 const snapshot = () => window.location.hash
+const awardIcons = { grand: Crown, main: Trophy, special: Star } satisfies Record<AwardCategory, LucideIcon>
 const fieldIcons: Record<Track, LucideIcon> = {
   "AI & Computer Sciences": Cpu,
   Biology: Dna,
@@ -199,7 +205,7 @@ function ProjectLibrary({
   const [tracks, setTracks] = useState<Track[]>([])
   const [years, setYears] = useState<number[]>([])
   const [awards, setAwards] = useState<AwardCategory[]>([])
-  const [sort, setSort] = useState("code")
+  const [sort, setSort] = useState("awards")
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [pagination, setPagination] = useState({ key: "", page: 1 })
   const activeFilterCount = tracks.length + years.length + awards.length
@@ -249,9 +255,11 @@ function ProjectLibrary({
           .includes(search)
     )
     .sort((a, b) =>
-      sort === "title"
-        ? a.title.localeCompare(b.title)
-        : a.code.localeCompare(b.code)
+      sort === "awards"
+        ? compareAwardPriority(a, b)
+        : sort === "title"
+          ? a.title.localeCompare(b.title)
+          : a.code.localeCompare(b.code, "en", { numeric: true })
     )
   const page = paginate(
     filtered,
@@ -401,7 +409,7 @@ function ProjectLibrary({
                   <FilterOption
                     key={id}
                     label={label}
-                    icon={id === "main" ? Trophy : Sparkles}
+                    icon={awardIcons[id]}
                     count={
                       libraryBoards.filter((board) =>
                         board.awards.some((award) => award.category === id)
@@ -441,6 +449,7 @@ function ProjectLibrary({
                   onChange={(e) => setSort(e.target.value)}
                   aria-label="Sort projects"
                 >
+                  <option value="awards">Award priority</option>
                   <option value="code">Project code</option>
                   <option value="title">Title A to Z</option>
                 </select>
@@ -477,6 +486,7 @@ function ProjectLibrary({
                 >
                   <a className="pb-project-card" href={boardUrl(board.id)}>
                     <Cover board={board} index={index} />
+                    <AwardBadges awards={board.awards} />
                     <div className="pb-project-card-copy">
                       <div className="pb-card-meta">
                         <span>{board.code}</span>
@@ -569,7 +579,11 @@ export default function Projectboard({
   onEditStateChange: (state: { dirty: boolean; busy: boolean }) => void
 }) {
   const hash = useSyncExternalStore(subscribe, snapshot)
-  const boards = useProjectBoards()
+  const sourceBoards = useProjectBoards()
+  const boards = useMemo(() => sourceBoards.map(board => ({
+    ...board,
+    awards: archiveProjectAwards(board),
+  })), [sourceBoards])
   const visibility = useLibraryVisibility()
   const editingPermissions = useProjectEditing()
   const backend = useBackend()

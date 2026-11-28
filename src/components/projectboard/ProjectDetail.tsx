@@ -437,6 +437,13 @@ export function ProjectDetail({
             <h1>{title}</h1>
           )}
           <p className="pb-detail-field">{board.type}</p>
+          {board.awards.length > 0 && (
+            <ul className="pb-project-honours" aria-label="Project awards">
+              {board.awards.map(award => (
+                <li key={`${award.category}-${award.name}`}>{award.name}</li>
+              ))}
+            </ul>
+          )}
           <button
             className="pb-team-summary"
             disabled={Boolean(loadingTitle)}

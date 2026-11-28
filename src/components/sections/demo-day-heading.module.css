@@ -1,0 +1,45 @@
+.heading {
+  margin-bottom: clamp(26px, 3.2vw, 46px);
+}
+.heading h1 {
+  margin: 0;
+  font: 500 clamp(32px, 4vw, 56px) / 1.08 var(--font-display);
+  letter-spacing: -.055em;
+}
+.heading p {
+  margin: 12px 0 0;
+  color: #b2b2b2;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-bottom: 30px;
+}
+.years a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  color: #b2b2b2;
+  font-size: 16px;
+  font-weight: 550;
+  text-decoration: none;
+}
+.years a span { position: relative; padding-block: 10px; }
+.years a:hover, .years a[aria-current="page"] { color: #fff; }
+.years a[aria-current="page"] span::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: currentColor;
+}
+.years a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .years { margin-bottom: 24px; }
+}

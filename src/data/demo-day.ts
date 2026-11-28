@@ -1,10 +1,11 @@
 import { mainAwardJudges, specialAwardJudges, type Judge } from "./judges"
+import { awards2026, type EditionAwards } from "./awards-2026"
 
 export type DemoDayEdition = {
   year: number
   mainAwardJudges: Judge[]
   specialAwardJudges: Judge[]
-  awardsNotice: string
+  awards?: EditionAwards
 }
 
 // Add each published cohort here. Its year tab and links appear automatically.
@@ -14,8 +15,7 @@ export const demoDayEditions: DemoDayEdition[] = [
     year: 2026,
     mainAwardJudges,
     specialAwardJudges,
-    awardsNotice:
-      "Award winners will be announced after Demo Day. Check back soon.",
+    awards: awards2026,
   },
 ]
 

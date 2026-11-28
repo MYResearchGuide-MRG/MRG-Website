@@ -4,7 +4,7 @@ import { JudgeAvatar } from "@/components/projectboard/JudgeAvatar"
 import type { Judge } from "@/data/judges"
 import { getDemoDayEdition } from "@/data/demo-day"
 import { useDemoDayYear } from "@/lib/demo-day"
-import { DemoDayTabs } from "./demo-day-tabs"
+import { DemoDayHeading } from "./demo-day-heading"
 import styles from "./judges.module.css"
 
 function JudgeCard({ judge, special }: { judge: Judge; special?: boolean }) {
@@ -56,15 +56,10 @@ export function Judges() {
   return (
     <section className={styles.page} aria-labelledby="judges-heading">
       <div className={styles.container}>
-        <DemoDayTabs current="judges" year={year} />
-        <header className={styles.heading}>
-          <h1 id="judges-heading">Demo Day judges</h1>
-          <p>
-            {edition
-              ? `Meet the panel for MYSSP ${year}.`
-              : `Judges for MYSSP ${year} have not been published.`}
-          </p>
-        </header>
+        <DemoDayHeading section="judges" year={year}
+          description={edition
+            ? `Meet the panel for MYSSP ${year}.`
+            : `Judges for MYSSP ${year} have not been published.`} />
         {edition && (
           <>
             <section

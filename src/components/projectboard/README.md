@@ -6,9 +6,12 @@ not a live submission or authentication service. Nothing has been deployed.
 ## Preview flows
 
 - Browse the project archive; filter by year, research field or award, search,
-  or sort by title. Numbered pages show at most 12 projects. Changing a search,
-  filter or sort starts from page 1. Award filters distinguish main and special awards. All award
-  arrays are empty until confirmed results are supplied; no winners are simulated.
+  or sort by title or project code. The default Award priority order compares the strongest
+  award (Grand Champion, main, special), then the number of distinct awards, then their
+  combined strength. Equal results use newest cohort, then natural project code.
+  Numbered pages show at most 12 projects. Changing a search,
+  filter or sort starts from page 1. Award badges and filters use the published Demo Day results
+  for each cohort and distinguish Grand Champion, main and special awards.
 - Open a board to view the overview, project materials and team.
 - Choose **Sign in** in the shared header, enter an example email and open the demo
   project page. **Preview an invitation** shows the private-invite entry point.
