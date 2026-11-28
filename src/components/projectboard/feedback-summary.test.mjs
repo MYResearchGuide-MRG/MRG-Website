@@ -12,7 +12,7 @@ const url = source => `data:text/javascript;base64,${Buffer.from(stripTypeScript
 const formUrl = url(read("../judging/form.ts"))
 const form = await import(formUrl)
 const summary = await import(url(read("./feedback-summary.ts").replace('from "../judging/form"', `from "${formUrl}"`)))
-const { mainAwardSummary, reviewTotal, groupFeedback, randomizeReviews } = summary
+const { awardSummary, mainAwardSummary, reviewTotal, groupFeedback, randomizeReviews } = summary
 const review = (kind, value, extra = {}) => ({ ...Object.fromEntries(form.scoreKeys.map(key => [key, value])), kind, researchRemarks: "Research comment", presentationRemarks: "Presentation comment", ...extra })
 
 test("main award averages never include special award scores", () => {
@@ -31,6 +31,28 @@ test("empty or invalid scores cannot produce a zero or misleading average", () =
   assert.equal(reviewTotal(review("special", 5)), 40)
   const result = mainAwardSummary([review("main", 5), review("main", 4), review("main", 4)])
   assert.ok(Math.abs(result.total - 104 / 3) < 1e-10)
+})
+
+test("special award overview averages only its own completed reviews", () => {
+  const reviews = [review("main", 1), review("special", 5), review("special", 3), review("special", 4, { analysis: null })]
+  const result = awardSummary(reviews, "special")
+  assert.equal(result.count, 2)
+  assert.equal(result.total, 32)
+  assert.deepEqual(result.sections, [12, 20])
+  assert.ok(Object.values(result.criteria).every(value => value === 4))
+  assert.equal(awardSummary([review("main", 4)], "special"), null)
+})
+
+test("special research-only reviews do not enter presentation averages or totals", () => {
+  // Even stray presentation values on a research-only review must be ignored.
+  const remote = review("special", 2, { researchOnly: true })
+  const result = awardSummary([review("special", 4), remote, review("main", 5)], "special")
+  assert.deepEqual(result.sections, [9, 20])
+  assert.equal(result.total, 29)
+  const alone = awardSummary([remote], "special")
+  assert.equal(alone.total, 6)
+  assert.equal(alone.maxTotal, 15)
+  assert.deepEqual(alone.sections, [6, null])
 })
 
 test("grouping retains random review order without sorting by score", () => {
@@ -63,11 +85,15 @@ test("unreleased feedback exposes neither scores nor comments even if supplied",
   assert.equal(html.includes('role="tab"'), false)
 })
 
-test("overall is the default and retains separate special award totals without identities", () => {
+test("overall shows matching separate main and special summaries without identities", () => {
   const html = render({ released: true, reviews: [review("main", 4, { name: "PRIVATE_NAME", email: "PRIVATE_EMAIL", judgeId: "PRIVATE_ID" }), review("special", 5)] })
   assert.match(html, /data-state="active"[^>]*[^]*?>Overall<\/button>/)
   assert.ok(html.includes("32.0"))
-  assert.ok(html.includes("Special award review 1"))
+  assert.ok(html.includes("40.0"))
+  assert.equal((html.match(/Average total/g) || []).length, 2)
+  assert.equal((html.match(/class="pf-score-track"/g) || []).length, 16)
+  assert.ok(html.includes("Read main award reviews"))
+  assert.ok(html.includes("Read special award reviews"))
   assert.ok(html.includes("Individual reviews"))
   for (const identity of ["PRIVATE_NAME", "PRIVATE_EMAIL", "PRIVATE_ID"]) assert.equal(html.includes(identity), false)
   const empty = render({ released: true, reviews: [] })

@@ -4,6 +4,7 @@ import {
   scoreKeys,
   scoreKeysFor,
   validScore,
+  type JudgeKind,
   type ScoreKey,
   type TeamReview,
 } from "../judging/form"
@@ -29,24 +30,29 @@ export const reviewMax = (review: TeamReview) =>
   maxTotalFor(Boolean(review.researchOnly))
 
 /**
- * Special awards must never enter the shared main-award average. Each
+ * Main and special award averages stay separate. Each
  * criterion is averaged over the judges who scored it, so a research-only
  * review counts towards research but not presentation, matching the
  * committee's results.
  */
-export function mainAwardSummary(reviews: TeamReview[]) {
-  const main = reviews.filter(
-    (review) => review.kind === "main" && reviewTotal(review) !== null
+export function awardSummary(reviews: TeamReview[], kind: JudgeKind) {
+  const completed = reviews.filter(
+    (review) => review.kind === kind && reviewTotal(review) !== null
   )
-  if (!main.length) return null
+  if (!completed.length) return null
   const criteria = Object.fromEntries(
     scoreKeys.map((key) => {
-      const scores = main
+      const scores = completed
+        .filter((review) =>
+          scoreKeysFor(Boolean(review.researchOnly)).includes(key)
+        )
         .map((review) => review[key])
         .filter((score): score is number => validScore(score))
       return [
         key,
-        scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : null,
+        scores.length
+          ? scores.reduce((a, b) => a + b, 0) / scores.length
+          : null,
       ]
     })
   ) as Record<ScoreKey, number | null>
@@ -58,16 +64,19 @@ export function mainAwardSummary(reviews: TeamReview[]) {
   }
   const scored = scoreKeys.filter((key) => criteria[key] !== null)
   return {
-    count: main.length,
+    count: completed.length,
     criteria,
     total: sum(scoreKeys)!,
-    /** 40, or 15 when every main review is research only. */
+    /** 40, or 15 when every review is research only. */
     maxTotal: maxTotalFor(scored.length < scoreKeys.length),
     sections: judgingSections.map((section) =>
       sum(section.criteria.map((criterion) => criterion.key))
     ),
   }
 }
+
+export const mainAwardSummary = (reviews: TeamReview[]) =>
+  awardSummary(reviews, "main")
 
 export const feedbackScore = (value: number | null) =>
   value === null ? "—" : value.toFixed(1)

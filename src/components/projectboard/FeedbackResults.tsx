@@ -13,7 +13,7 @@ import {
 import {
   feedbackScore,
   groupFeedback,
-  mainAwardSummary,
+  awardSummary,
   reviewMax,
   reviewTotal,
 } from "./feedback-summary"
@@ -21,6 +21,91 @@ import { JudgeAvatar } from "./JudgeAvatar"
 import "./project-feedback.css"
 
 const labels = { main: "Main award", special: "Special award" }
+
+function AwardOverview({
+  id,
+  kind,
+  reviews,
+  onOpenReviews,
+}: {
+  id: string
+  kind: JudgeKind
+  reviews: TeamReview[]
+  onOpenReviews: () => void
+}) {
+  const summary = awardSummary(reviews, kind)
+  return (
+    <section className="pf-overview-section" aria-labelledby={id}>
+      <div className="pf-section-heading">
+        <h3 id={id}>{labels[kind]} judges</h3>
+        <span>
+          {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
+        </span>
+      </div>
+      {summary ? (
+        <>
+          <div className="pf-award-summary">
+            <div className="pf-total-block">
+              <span>Average total</span>
+              <p>
+                {feedbackScore(summary.total)}
+                <span> / {summary.maxTotal}</span>
+              </p>
+            </div>
+            <div className="pf-section-totals">
+              {judgingSections.map((section, i) => (
+                <div key={section.title}>
+                  <span>{section.title}</span>
+                  <strong>
+                    {feedbackScore(summary.sections[i])}
+                    <small> / {section.criteria.length * SCORE_MAX}</small>
+                  </strong>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="pf-criteria-grid">
+            {judgingSections.map((section) => (
+              <section key={section.title}>
+                <h4>{section.title}</h4>
+                <dl className="pf-average-scores">
+                  {section.criteria.map((criterion) => (
+                    <div key={criterion.key}>
+                      <dt>{criterion.label}</dt>
+                      <dd>
+                        <span className="pf-score-track" aria-hidden>
+                          <span
+                            style={{
+                              width: `${((summary.criteria[criterion.key] ?? 0) / SCORE_MAX) * 100}%`,
+                            }}
+                          />
+                        </span>
+                        <span>
+                          {feedbackScore(summary.criteria[criterion.key])}
+                          <small> / {SCORE_MAX}</small>
+                        </span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ))}
+          </div>
+          <div className="pf-overview-footer">
+            <button type="button" onClick={onOpenReviews}>
+              Read {labels[kind].toLowerCase()} reviews{" "}
+              <ArrowUpRight size={15} aria-hidden />
+            </button>
+          </div>
+        </>
+      ) : (
+        <p className="pf-note">
+          No completed {labels[kind].toLowerCase()} reviews have been released.
+        </p>
+      )}
+    </section>
+  )
+}
 
 /** Same presentation for real released feedback and the fictional local demo. */
 export function FeedbackResults({
@@ -52,7 +137,6 @@ export function FeedbackResults({
     )
 
   const groups = groupFeedback(feedback.reviews)
-  const summary = mainAwardSummary(groups.main)
   const activeKind = groups[kind].length
     ? kind
     : groups.main.length
@@ -94,121 +178,15 @@ export function FeedbackResults({
               </Tabs.Trigger>
             </Tabs.List>
             <Tabs.Content value="overall" className="pf-panel">
-              <section
-                className="pf-overview-section"
-                aria-labelledby={`${id}-main`}
-              >
-                <div className="pf-section-heading">
-                  <h3 id={`${id}-main`}>Main award judges</h3>
-                  <span>
-                    {groups.main.length}{" "}
-                    {groups.main.length === 1 ? "review" : "reviews"}
-                  </span>
-                </div>
-                {summary ? (
-                  <>
-                    <div className="pf-main-summary">
-                      <div className="pf-total-block">
-                        <span>Average total</span>
-                        <p>
-                          {feedbackScore(summary.total)}
-                          <span> / {summary.maxTotal}</span>
-                        </p>
-                      </div>
-                      <div className="pf-section-totals">
-                        {judgingSections.map((section, i) => (
-                          <div key={section.title}>
-                            <span>{section.title}</span>
-                            <strong>
-                              {feedbackScore(summary.sections[i])}
-                              <small>
-                                {" "}
-                                / {section.criteria.length * SCORE_MAX}
-                              </small>
-                            </strong>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="pf-criteria-grid">
-                      {judgingSections.map((section) => (
-                        <section key={section.title}>
-                          <h4>{section.title}</h4>
-                          <dl className="pf-average-scores">
-                            {section.criteria.map((criterion) => (
-                              <div key={criterion.key}>
-                                <dt>{criterion.label}</dt>
-                                <dd>
-                                  <span className="pf-score-track" aria-hidden>
-                                    <span
-                                      style={{
-                                        width: `${((summary.criteria[criterion.key] ?? 0) / SCORE_MAX) * 100}%`,
-                                      }}
-                                    />
-                                  </span>
-                                  <span>
-                                    {feedbackScore(
-                                      summary.criteria[criterion.key]
-                                    )}
-                                    <small> / {SCORE_MAX}</small>
-                                  </span>
-                                </dd>
-                              </div>
-                            ))}
-                          </dl>
-                        </section>
-                      ))}
-                    </div>
-                    <div className="pf-overview-footer">
-                      <button type="button" onClick={() => openReview("main")}>
-                        Read main award reviews{" "}
-                        <ArrowUpRight size={15} aria-hidden />
-                      </button>
-                    </div>
-                  </>
-                ) : (
-                  <p className="pf-note">
-                    No completed main award reviews have been released.
-                  </p>
-                )}
-              </section>
-              <section
-                className="pf-overview-section pf-special-overview"
-                aria-labelledby={`${id}-special`}
-              >
-                <div className="pf-section-heading">
-                  <h3 id={`${id}-special`}>Special award judges</h3>
-                  <span>
-                    {groups.special.length}{" "}
-                    {groups.special.length === 1 ? "review" : "reviews"}
-                  </span>
-                </div>
-                {groups.special.length ? (
-                  <ul className="pf-special-list">
-                    {groups.special.map((review, i) => (
-                      <li key={i}>
-                        <button
-                          type="button"
-                          onClick={() => openReview("special", i)}
-                          aria-label={`Open special award review ${i + 1}`}
-                        >
-                          <JudgeAvatar seed={i + 1} star size={32} />
-                          <span>Special award review {i + 1}</span>
-                          <strong>
-                            {reviewTotal(review) ?? "—"}
-                            <small> / {reviewMax(review)}</small>
-                          </strong>
-                          <ArrowUpRight size={16} aria-hidden />
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="pf-note">
-                    No special award reviews have been released.
-                  </p>
-                )}
-              </section>
+              {(["main", "special"] as const).map((category) => (
+                <AwardOverview
+                  key={category}
+                  id={`${id}-${category}`}
+                  kind={category}
+                  reviews={groups[category]}
+                  onOpenReviews={() => openReview(category)}
+                />
+              ))}
             </Tabs.Content>
             <Tabs.Content value="individual" className="pf-panel">
               <Tabs.Root
@@ -310,9 +288,10 @@ export function IndividualReview({
       )}
       <div className="pf-sections">
         {sectionsFor(Boolean(review.researchOnly)).map((section) => {
-          const remark = review[
-            sectionRemarks.find((item) => item.part === section.part)!.key
-          ]?.trim()
+          const remark =
+            review[
+              sectionRemarks.find((item) => item.part === section.part)!.key
+            ]?.trim()
           return (
             <section key={section.title} className="pf-section">
               <div className="pf-section-heading">
