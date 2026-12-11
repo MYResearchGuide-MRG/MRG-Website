@@ -1,21 +1,119 @@
-import { useState, type PointerEvent } from "react"
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent,
+} from "react"
 import { useReducedMotion } from "motion/react"
+import { ArrowLeft, ArrowRight } from "lucide-react"
 import styles from "./testimonials.module.css"
 
 // Exact excerpts from the 2026 Cohort 01 feedback form, responses 12, 10,
 // 11, 21, 19 and 23. Keep the private source CSV and contact details out of Git.
 const testimonials = [
-  "Before MYSSP, I never thought I would be able to complete a full research project at my age, especially within eight weeks. This experience has definitely given me the confidence to explore my own research ideas.",
-  "We truly could not have achieved what we did without her patience and guidance.",
-  "I was quite surprised at just how much we achieved in a mere eight weeks.",
-  "The most meaningful part was working with a supportive mentor and teammates, which made it much easier to learn something unfamiliar. It showed me I can grow in an area I wasn't sure about.",
-  "MYSSP gave me a chance to do real research before university, and I am grateful for it.",
-  "Everything was so well organised and the committee showed up anytime someone needed help, always ready with a helping hand.",
+  {
+    name: "Junyi Chai",
+    quote:
+      "Before MYSSP, I never thought I would be able to complete a full research project at my age, especially within eight weeks. This experience has definitely given me the confidence to explore my own research ideas.",
+  },
+  {
+    name: "Stephanie Teh En Yue",
+    quote:
+      "We truly could not have achieved what we did without her patience and guidance.",
+  },
+  {
+    name: "Hong Li Thon",
+    quote:
+      "I was quite surprised at just how much we achieved in a mere eight weeks.",
+  },
+  {
+    name: "Muhammad Nazhan bin Zailani",
+    quote:
+      "The most meaningful part was working with a supportive mentor and teammates, which made it much easier to learn something unfamiliar. It showed me I can grow in an area I wasn't sure about.",
+  },
+  {
+    name: "Hasif Hammani bin Mohd Alizam",
+    quote:
+      "MYSSP gave me a chance to do real research before university, and I am grateful for it.",
+  },
+  {
+    name: "Zahra Adam",
+    quote:
+      "Everything was so well organised and the committee showed up anytime someone needed help, always ready with a helping hand.",
+  },
 ]
 
 export function Testimonials() {
   const reduced = useReducedMotion()
   const [shiny] = useState(() => Math.random() < 0.01)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [edges, setEdges] = useState({ start: true, end: false })
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+
+    function updateEdges() {
+      if (!track) return
+      const start = track.scrollLeft <= 1
+      const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1
+      setEdges((previous) =>
+        previous.start === start && previous.end === end
+          ? previous
+          : { start, end }
+      )
+    }
+
+    const frame = requestAnimationFrame(updateEdges)
+    const observer = new ResizeObserver(updateEdges)
+    observer.observe(track)
+    track.addEventListener("scroll", updateEdges, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      track.removeEventListener("scroll", updateEdges)
+    }
+  }, [])
+
+  function navigate(direction: "previous" | "next" | "start" | "end") {
+    const track = trackRef.current
+    if (!track) return
+    const first = track.children.item(0)
+    const second = track.children.item(1)
+    if (!(first instanceof HTMLElement) || !(second instanceof HTMLElement))
+      return
+    const step = second.offsetLeft - first.offsetLeft
+    const left =
+      direction === "start"
+        ? 0
+        : direction === "end"
+          ? track.scrollWidth
+          : track.scrollLeft + (direction === "next" ? step : -step)
+    track.scrollTo({ left, behavior: reduced ? "instant" : "smooth" })
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.target !== event.currentTarget) return
+    switch (event.key) {
+      case "ArrowLeft":
+        event.preventDefault()
+        navigate("previous")
+        break
+      case "ArrowRight":
+        event.preventDefault()
+        navigate("next")
+        break
+      case "Home":
+        event.preventDefault()
+        navigate("start")
+        break
+      case "End":
+        event.preventDefault()
+        navigate("end")
+        break
+    }
+  }
 
   function move(event: PointerEvent<HTMLElement>) {
     if (reduced || event.pointerType === "touch") return
@@ -34,21 +132,69 @@ export function Testimonials() {
   }
 
   return (
-    <section id="testimonials" aria-labelledby="testimonials-heading" className={styles.section}>
+    <section
+      id="testimonials"
+      aria-labelledby="testimonials-heading"
+      aria-roledescription="carousel"
+      className={styles.section}
+    >
       <div className="content-container">
-        <h2 id="testimonials-heading">From the first cohort.</h2>
-        <div className={styles.grid}>
-          {testimonials.map((quote, index) => (
-            <figure
-              key={quote}
-              className={styles.card}
-              data-shiny={shiny && index === 0 ? "true" : undefined}
+        <div className={styles.header}>
+          <h2 id="testimonials-heading">From the first cohort.</h2>
+          <div className={styles.controls}>
+            <button
+              type="button"
+              aria-label="Previous testimonials"
+              aria-controls="testimonial-track"
+              disabled={edges.start}
+              onClick={() => navigate("previous")}
+            >
+              <ArrowLeft size={20} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next testimonials"
+              aria-controls="testimonial-track"
+              disabled={edges.end}
+              onClick={() => navigate("next")}
+            >
+              <ArrowRight size={20} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+        <div
+          ref={trackRef}
+          id="testimonial-track"
+          className={styles.track}
+          tabIndex={0}
+          role="group"
+          aria-label="Participant testimonials"
+          onKeyDown={onKeyDown}
+        >
+          {testimonials.map(({ name, quote }, index) => (
+            <div
+              key={name}
+              className={styles.slide}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} of ${testimonials.length}`}
               onPointerMove={move}
               onPointerLeave={reset}
+              onPointerCancel={reset}
             >
-              <blockquote><p>“{quote}”</p></blockquote>
-              <figcaption>MYSSP 2026 participant</figcaption>
-            </figure>
+              <figure
+                className={styles.card}
+                data-shiny={shiny && index === 0 ? "true" : undefined}
+              >
+                <blockquote>
+                  <p>“{quote}”</p>
+                </blockquote>
+                <figcaption>
+                  <span className={styles.name}>{name}</span>
+                  <span className={styles.cohort}>MYSSP 2026 · Cohort 01</span>
+                </figcaption>
+              </figure>
+            </div>
           ))}
         </div>
       </div>
