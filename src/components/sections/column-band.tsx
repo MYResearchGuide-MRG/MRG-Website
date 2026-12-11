@@ -8,9 +8,8 @@ import { useReducedMotion } from "motion/react"
  * single block riding the middle of the rod, while the columns dim toward the
  * right edge without ever quite going out.
  *
- * The shapes are driven by scrolling, not by time: as the band travels up the
- * screen a wave runs along it, and scrolling back plays it in reverse. Under
- * reduced motion it holds one still frame.
+ * A slow wave runs through the original shapes while the band is visible.
+ * Scrolling shifts the wave; pause and reduced motion hold its current frame.
  */
 // Target spacing between columns, in px; the count follows the width.
 const PITCH = 34
@@ -23,6 +22,8 @@ const smooth = (t: number) => {
 
 export function ColumnBand() {
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
+  const phase = React.useRef(1.6)
+  const [paused, setPaused] = React.useState(false)
   const reduced = useReducedMotion()
 
   React.useEffect(() => {
@@ -33,6 +34,8 @@ export function ColumnBand() {
     let height = 0
     let frame = 0
     let visible = false
+    let last = 0
+    let lastProgress = 0
 
     /** 0 as the band enters at the bottom of the screen, 1 as it leaves the top. */
     const progress = () => {
@@ -42,9 +45,8 @@ export function ColumnBand() {
     }
 
     const paint = () => {
-      frame = 0
       ctx.clearRect(0, 0, width, height)
-      const wave = reduced ? 1.6 : progress() * 2 * Math.PI * 1.2
+      const wave = phase.current
       const count = Math.max(10, Math.round(width / PITCH))
       const pitch = width / count
       const cap = pitch * 0.42
@@ -82,8 +84,21 @@ export function ColumnBand() {
         }
       }
     }
-    const request = () => {
-      if (visible && !frame) frame = requestAnimationFrame(paint)
+    const tick = (now: number) => {
+      const nextProgress = progress()
+      phase.current += Math.min(now - last, 64) * 0.0006 + (nextProgress - lastProgress) * Math.PI * 2
+      last = now
+      lastProgress = nextProgress
+      paint()
+      frame = requestAnimationFrame(tick)
+    }
+    const sync = () => {
+      cancelAnimationFrame(frame)
+      if (visible && !document.hidden && !reduced && !paused) {
+        last = performance.now()
+        lastProgress = progress()
+        frame = requestAnimationFrame(tick)
+      }
     }
 
     const resize = () => {
@@ -99,26 +114,39 @@ export function ColumnBand() {
 
     const visibility = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
-      request()
+      sync()
     })
     const sizing = new ResizeObserver(resize)
     visibility.observe(canvas)
     sizing.observe(canvas)
-    if (!reduced) window.addEventListener("scroll", request, { passive: true })
+    document.addEventListener("visibilitychange", sync)
     return () => {
       cancelAnimationFrame(frame)
       visibility.disconnect()
       sizing.disconnect()
-      window.removeEventListener("scroll", request)
+      document.removeEventListener("visibilitychange", sync)
     }
-  }, [reduced])
+  }, [reduced, paused])
 
   return (
-    <div aria-hidden className="content-container my-8 md:my-12">
+    <div className="content-container relative my-8 pb-12 md:my-12">
       <canvas
+        id="faq-motion-band"
+        aria-hidden="true"
         ref={canvasRef}
         className="block h-[clamp(100px,11vw,160px)] w-full"
       />
+      {!reduced && (
+        <button
+          type="button"
+          aria-controls="faq-motion-band"
+          aria-pressed={paused}
+          onClick={() => setPaused(!paused)}
+          className="absolute right-6 bottom-0 min-h-11 cursor-pointer text-xs text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          {paused ? "Play animation" : "Pause animation"}
+        </button>
+      )}
     </div>
   )
 }

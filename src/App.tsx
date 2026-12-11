@@ -15,6 +15,7 @@ import { Eligibility } from "@/components/sections/eligibility"
 import { Faq } from "@/components/sections/faq"
 import { StayConnected } from "@/components/sections/stay-connected"
 import { TimelineSection } from "@/components/sections/timeline"
+import { Testimonials } from "@/components/sections/testimonials"
 import { Resources } from "@/components/sections/resources"
 import { DemoDayPage } from "@/components/sections/demo-day-page"
 import { useRoute } from "@/lib/results"
@@ -185,15 +186,13 @@ function App() {
           ) : (
             <>
               <Hero />
-              {/* Editorial first: what the programme is and where it stands,
-                  then the work, who can join, and Demo Day. Partners follow
-                  the story rather than interrupting it. */}
               <About />
               <TimelineSection />
               <Projects />
               <Eligibility />
               <DemoDayFeature />
               <Partners />
+              <Testimonials />
               <ColumnBand />
               <Faq />
               <StayConnected />
