@@ -21,13 +21,15 @@
  * SOFTWARE.
  */
 import {
+  useEffect,
+  useRef,
   useState,
   useSyncExternalStore,
   type KeyboardEvent,
   type PointerEvent,
 } from "react"
-import { AnimatePresence, motion } from "motion/react"
-import { ArrowLeft, ArrowRight } from "lucide-react"
+import { AnimatePresence, motion, useInView } from "motion/react"
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react"
 import styles from "./testimonials.module.css"
 
 // Exact excerpts from the 2026 Cohort 01 feedback form, responses 12, 10,
@@ -82,13 +84,32 @@ export function Testimonials() {
     ? [
         {
           name: "Dun Li Chan",
-          quote: "The best programme for young Malaysians to get into science.",
+          quote:
+            "MYSSP is the greatest thing to happen to young Malaysian scientists. The mentors? World-class. The research? Unreal. This programme is building the next generation of legends. Nothing else comes close.",
         },
         ...testimonials,
       ]
     : testimonials
   const [active, setActive] = useState(0)
   const [direction, setDirection] = useState(1)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const inView = useInView(stageRef, { amount: 0.5 })
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [dragging, setDragging] = useState(false)
+  const [paused, setPaused] = useState(false)
+  const autoThrow =
+    inView && !reduced && !hovered && !focused && !dragging && !paused
+
+  useEffect(() => {
+    if (!autoThrow) return
+    const timer = window.setInterval(() => {
+      if (document.hidden) return
+      setDirection(-1)
+      setActive((index) => (index + 1) % cards.length)
+    }, 7000)
+    return () => window.clearInterval(timer)
+  }, [autoThrow, active, cards.length])
 
   function select(index: number, throwDirection = index >= active ? 1 : -1) {
     setDirection(throwDirection)
@@ -137,7 +158,19 @@ export function Testimonials() {
     >
       <div className="content-container">
         <h2 id="testimonials-heading">From the first cohort.</h2>
-        <div className={styles.stage}>
+        <div
+          ref={stageRef}
+          className={styles.stage}
+          onPointerEnter={(event) => {
+            if (event.pointerType !== "touch") setHovered(true)
+          }}
+          onPointerLeave={() => setHovered(false)}
+          onFocusCapture={() => setFocused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget))
+              setFocused(false)
+          }}
+        >
           <div
             id="testimonial-track"
             className={styles.viewport}
@@ -207,7 +240,9 @@ export function Testimonials() {
                     dragConstraints={{ left: 0, right: 0 }}
                     dragElastic={reduced ? 0 : 0.7}
                     dragMomentum={false}
+                    onDragStart={() => setDragging(true)}
                     onDragEnd={(_, info) => {
+                      setDragging(false)
                       if (
                         info.offset.x < -70 ||
                         (info.offset.x < -16 && info.velocity.x < -500)
@@ -263,11 +298,29 @@ export function Testimonials() {
             </AnimatePresence>
           </div>
           <div className={styles.controls}>
-            <span aria-live="polite" aria-atomic="true">
+            <span aria-live={autoThrow ? "off" : "polite"} aria-atomic="true">
               {String(active + 1).padStart(2, "0")} /{" "}
               {String(cards.length).padStart(2, "0")}
             </span>
             <div>
+              {!reduced && (
+                <button
+                  type="button"
+                  aria-label={
+                    paused
+                      ? "Resume automatic testimonials"
+                      : "Pause automatic testimonials"
+                  }
+                  aria-controls="testimonial-track"
+                  onClick={() => setPaused(!paused)}
+                >
+                  {paused ? (
+                    <Play size={18} aria-hidden="true" />
+                  ) : (
+                    <Pause size={18} aria-hidden="true" />
+                  )}
+                </button>
+              )}
               <button
                 type="button"
                 aria-label="Previous testimonials"
