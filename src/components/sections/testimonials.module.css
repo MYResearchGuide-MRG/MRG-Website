@@ -54,22 +54,24 @@
 }
 
 .controls button:focus-visible,
+.positions button:focus-visible,
 .track:focus-visible {
   outline: 2px solid #f5f5f5;
   outline-offset: 4px;
 }
 
 .track {
+  --card-width: min(580px, calc(100vw - 80px));
   position: relative;
   display: flex;
-  gap: 20px;
+  gap: 24px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  padding-block: 12px;
-  margin-block: -12px;
-  border-radius: 12px;
+  padding-block: 32px;
+  padding-inline: max(0px, calc((100% - var(--card-width)) / 2));
+  margin-block: -16px;
 }
 
 .track::-webkit-scrollbar {
@@ -80,9 +82,9 @@
   --x: 50%;
   --y: 50%;
   display: flex;
-  flex: 0 0 min(540px, 88%);
+  flex: 0 0 var(--card-width);
   min-width: 0;
-  scroll-snap-align: start;
+  scroll-snap-align: center;
 }
 
 .card {
@@ -92,16 +94,21 @@
   flex-direction: column;
   justify-content: space-between;
   width: 100%;
-  min-height: 440px;
+  min-height: 460px;
   margin: 0;
   padding: clamp(28px, 3.5vw, 48px);
   overflow: hidden;
   border: 0;
   border-radius: 12px;
-  background: #111;
-  transform: perspective(900px) rotateX(var(--rx, 0deg))
-    rotateY(var(--ry, 0deg));
-  transition: transform 180ms ease-out;
+  background: linear-gradient(145deg, #202020, #101010 65%);
+  box-shadow: 0 24px 32px -24px #000;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg))
+    rotateY(calc(var(--distance, 0) * -16deg + var(--ry, 0deg)))
+    scale(calc(1 - var(--depth, 0) * 0.12));
+  opacity: calc(1 - var(--depth, 0) * 0.4);
+  transition:
+    transform 180ms ease-out,
+    opacity 180ms ease-out;
 }
 
 .card::before {
@@ -125,10 +132,10 @@
 .card[data-shiny="true"] {
   background: linear-gradient(
     135deg,
-    #351b57,
-    #123e49 40%,
-    #413710 75%,
-    #44203a
+    #432548,
+    #183442 35%,
+    #323e21 65%,
+    #49392d
   );
 }
 
@@ -149,7 +156,7 @@
     );
   background-position: var(--x) var(--y);
   background-size: 200% 200%;
-  opacity: 0.5;
+  opacity: 0.8;
 }
 
 .card[data-shiny="true"]:hover::before {
@@ -157,7 +164,30 @@
 }
 
 .card[data-shiny="true"] .cohort {
-  color: #e0e0e0;
+  color: #f4eefc;
+}
+
+.rare {
+  align-self: flex-start;
+  margin-bottom: 28px;
+  color: #fff;
+  font-size: 13px;
+}
+
+.card[data-shiny="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    #ffffff25 45%,
+    transparent 65%
+  );
+  background-size: 250% 100%;
+  background-position: var(--x) 50%;
 }
 
 .card blockquote {
@@ -171,9 +201,21 @@
   text-wrap: pretty;
 }
 .card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.card figcaption div {
   display: grid;
   gap: 6px;
-  margin-top: 48px;
+}
+
+.card figcaption img {
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .name {
@@ -190,6 +232,49 @@
   line-height: 1.5;
 }
 
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 24px;
+  color: #a3a3a3;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.positions {
+  display: flex;
+  gap: 4px;
+}
+
+.positions button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.positions button::after {
+  content: "";
+  height: 3px;
+  width: 20px;
+  border-radius: 2px;
+  background: #454545;
+  transition:
+    background 200ms ease,
+    transform 200ms ease;
+}
+
+.positions button[aria-current="true"]::after {
+  background: #fff;
+  transform: scaleY(1.5);
+}
+
 @media (max-width: 600px) {
   .header {
     align-items: flex-start;
@@ -200,7 +285,7 @@
     gap: 12px;
   }
   .card {
-    min-height: 420px;
+    min-height: 460px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -209,6 +294,7 @@
     transition: none;
   }
   .card::before,
+  .positions button::after,
   .controls button {
     transition: none;
   }

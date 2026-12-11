@@ -1,5 +1,4 @@
 import * as React from "react"
-import { useReducedMotion } from "motion/react"
 
 /**
  * A full-width band of columns between the eligibility section and the FAQ,
@@ -24,12 +23,12 @@ export function ColumnBand() {
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const phase = React.useRef(1.6)
   const [paused, setPaused] = React.useState(false)
-  const reduced = useReducedMotion()
 
   React.useEffect(() => {
     const canvas = canvasRef.current
     const ctx = canvas?.getContext("2d")
     if (!canvas || !ctx) return
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)")
     let width = 0
     let height = 0
     let frame = 0
@@ -86,7 +85,9 @@ export function ColumnBand() {
     }
     const tick = (now: number) => {
       const nextProgress = progress()
-      phase.current += Math.min(now - last, 64) * 0.0006 + (nextProgress - lastProgress) * Math.PI * 2
+      phase.current +=
+        Math.min(now - last, 64) * 0.0006 +
+        (nextProgress - lastProgress) * Math.PI * 2
       last = now
       lastProgress = nextProgress
       paint()
@@ -94,7 +95,7 @@ export function ColumnBand() {
     }
     const sync = () => {
       cancelAnimationFrame(frame)
-      if (visible && !document.hidden && !reduced && !paused) {
+      if (visible && !document.hidden && !reduced.matches && !paused) {
         last = performance.now()
         lastProgress = progress()
         frame = requestAnimationFrame(tick)
@@ -119,34 +120,34 @@ export function ColumnBand() {
     const sizing = new ResizeObserver(resize)
     visibility.observe(canvas)
     sizing.observe(canvas)
+    reduced.addEventListener("change", sync)
     document.addEventListener("visibilitychange", sync)
     return () => {
       cancelAnimationFrame(frame)
       visibility.disconnect()
       sizing.disconnect()
+      reduced.removeEventListener("change", sync)
       document.removeEventListener("visibilitychange", sync)
     }
-  }, [reduced, paused])
+  }, [paused])
 
   return (
-    <div className="content-container relative my-8 pb-12 md:my-12">
+    <div className="relative content-container my-8 pb-12 md:my-12">
       <canvas
         id="faq-motion-band"
         aria-hidden="true"
         ref={canvasRef}
         className="block h-[clamp(100px,11vw,160px)] w-full"
       />
-      {!reduced && (
-        <button
-          type="button"
-          aria-controls="faq-motion-band"
-          aria-pressed={paused}
-          onClick={() => setPaused(!paused)}
-          className="absolute right-6 bottom-0 min-h-11 cursor-pointer text-xs text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4"
-        >
-          {paused ? "Play animation" : "Pause animation"}
-        </button>
-      )}
+      <button
+        type="button"
+        aria-controls="faq-motion-band"
+        aria-pressed={paused}
+        onClick={() => setPaused(!paused)}
+        className="absolute right-6 bottom-0 min-h-11 cursor-pointer text-xs text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:hidden"
+      >
+        {paused ? "Play animation" : "Pause animation"}
+      </button>
     </div>
   )
 }
