@@ -1,0 +1,169 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #000;
+  color: #f3eee6;
+  color-scheme: dark;
+}
+
+.art {
+  position: absolute;
+  inset: 80px 0 24px 48%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #000 0%,
+      rgb(0 0 0 / 82%) 26%,
+      rgb(0 0 0 / 42%) 48%,
+      rgb(0 0 0 / 8%) 72%,
+      transparent 88%
+    ),
+    linear-gradient(180deg, rgb(0 0 0 / 28%) 0%, transparent 22%, rgb(0 0 0 / 55%) 100%);
+  pointer-events: none;
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  width: 100%;
+  max-width: 75rem;
+  margin-inline: auto;
+  padding: calc(70px + 2.5rem) 1.5rem 5.5rem;
+  pointer-events: none;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 42rem;
+}
+
+.copy a,
+.copy :global(button) {
+  pointer-events: auto;
+}
+
+.kicker {
+  margin: 0 0 1.25rem;
+  color: #b4b4b4;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.headline {
+  margin: 0;
+  color: #8a8a8a;
+  font-family: "Geist Variable", var(--font-sans);
+  font-size: clamp(2.35rem, 6.4vw, 5.15rem);
+  font-weight: 450;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.mark {
+  color: #f6f3ee;
+}
+
+.lede {
+  margin: 1.75rem 0 0;
+  max-width: 36rem;
+  color: #cfcfcf;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.lede :global(a) {
+  color: #fff;
+}
+
+.lede strong {
+  color: #fff;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: #f3eee6;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 899px) {
+  .art {
+    top: 62px;
+    left: 0;
+    bottom: auto;
+    height: 230px;
+  }
+
+  .copy {
+    justify-content: flex-start;
+    min-height: auto;
+    padding: 292px 1.25rem 3rem;
+  }
+
+  .headline {
+    font-size: clamp(2.15rem, 11vw, 3.15rem);
+  }
+
+  .lede {
+    font-size: 0.9375rem;
+  }
+
+  .veil {
+    background:
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        rgb(0 0 0 / 12%) 65%,
+        #000 100%
+      );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy {
+    padding-bottom: 3.5rem;
+  }
+}

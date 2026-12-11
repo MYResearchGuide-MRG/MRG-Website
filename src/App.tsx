@@ -185,14 +185,15 @@ function App() {
           ) : (
             <>
               <Hero />
-              <Partners />
-              {/* What the programme is, then where it stands right now: the
-                  two things most visitors come to find out. */}
+              {/* Editorial first: what the programme is and where it stands,
+                  then the work, who can join, and Demo Day. Partners follow
+                  the story rather than interrupting it. */}
               <About />
               <TimelineSection />
               <Projects />
-              <DemoDayFeature />
               <Eligibility />
+              <DemoDayFeature />
+              <Partners />
               <ColumnBand />
               <Faq />
               <StayConnected />
