@@ -191,10 +191,10 @@ function App() {
                   two things most visitors come to find out. */}
               <About />
               <TimelineSection />
+              <Testimonials />
               <Projects />
               <DemoDayFeature />
               <Eligibility />
-              <Testimonials />
               <ColumnBand />
               <Faq />
               <StayConnected />

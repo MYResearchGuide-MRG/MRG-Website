@@ -188,9 +188,9 @@ export function Testimonials() {
                 const index = (active + depth) % cards.length
                 const { name, quote } = cards[index]
                 const pose = {
-                  x: depth === 0 ? 0 : depth === 1 ? -24 : 24,
-                  y: depth * 18,
-                  rotate: depth === 0 ? 0 : depth === 1 ? -7 : 7,
+                  x: depth === 0 ? 0 : depth === 1 ? -14 : 14,
+                  y: depth * 12,
+                  rotate: depth === 0 ? 0 : depth === 1 ? -4 : 4,
                   scale: 1 - depth * 0.035,
                   opacity: 1,
                 }

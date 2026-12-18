@@ -1,21 +1,22 @@
 .section {
-  padding-block: clamp(64px, 9vw, 136px);
+  padding-block: clamp(40px, 5vw, 72px);
   background: #000;
   color: #f5f5f5;
   overflow: clip;
 }
 
 .section h2 {
-  margin: 0 0 72px;
+  margin: 0 0 clamp(28px, 3vw, 44px);
   text-align: center;
-  font-size: clamp(36px, 4.5vw, 64px);
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
+  text-wrap: balance;
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.04em;
 }
 
 .stage {
-  width: min(100%, 620px);
+  width: min(100%, 40rem);
   margin-inline: auto;
 }
 .viewport {
@@ -46,9 +47,9 @@
   flex-direction: column;
   justify-content: space-between;
   height: 100%;
-  min-height: 530px;
+  min-height: 20rem;
   margin: 0;
-  padding: clamp(28px, 4vw, 56px);
+  padding: clamp(20px, 4vw, 36px);
   overflow: hidden;
   border: 0;
   border-radius: 16px;
@@ -77,9 +78,9 @@
 }
 .card p {
   margin: 0;
-  font-size: clamp(22px, 2.3vw, 31px);
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
   font-weight: 450;
-  line-height: 1.25;
+  line-height: 1.35;
   letter-spacing: -0.035em;
   text-wrap: pretty;
 }
@@ -88,7 +89,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-top: 48px;
+  margin-top: 24px;
 }
 .card figcaption div {
   display: grid;
@@ -160,7 +161,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 88px;
+  margin-top: clamp(48px, 5vw, 64px);
 }
 .controls > span {
   color: #929292;
@@ -201,12 +202,9 @@
   outline-offset: 4px;
 }
 
-@media (max-width: 760px) {
-  .stage {
-    width: calc(100% - 24px);
-  }
+@media (max-width: 380px) {
   .card {
-    min-height: 490px;
+    min-height: 22rem;
   }
 }
 
