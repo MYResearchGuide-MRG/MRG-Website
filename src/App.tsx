@@ -15,6 +15,7 @@ import { Eligibility } from "@/components/sections/eligibility"
 import { Faq } from "@/components/sections/faq"
 import { StayConnected } from "@/components/sections/stay-connected"
 import { TimelineSection } from "@/components/sections/timeline"
+import { Testimonials } from "@/components/sections/testimonials"
 import { Resources } from "@/components/sections/resources"
 import { DemoDayPage } from "@/components/sections/demo-day-page"
 import { useRoute } from "@/lib/results"
@@ -193,6 +194,7 @@ function App() {
               <Projects />
               <DemoDayFeature />
               <Eligibility />
+              <Testimonials />
               <ColumnBand />
               <Faq />
               <StayConnected />
