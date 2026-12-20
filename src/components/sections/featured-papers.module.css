@@ -73,31 +73,22 @@
 .preview:hover .read,
 .preview:focus-visible .read { opacity: 1; }
 
-.award { margin-top: 20px; }
-.award p {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 450;
-  line-height: 1.3;
-  letter-spacing: -0.035em;
-}
-.award span {
-  display: block;
-  margin-top: 6px;
+.field {
+  margin: 8px 0 0;
   color: var(--color-muted-foreground);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.5;
 }
 .paper h3 {
-  margin: 14px 0 0;
+  margin: 20px 0 0;
   font-size: 16px;
   line-height: 1.5;
-  font-weight: 500;
+  font-weight: 450;
   letter-spacing: -0.015em;
 }
 .mentor {
-  margin: 10px 0 0;
-  font-size: 14px;
+  margin: 12px 0 0;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--color-muted-foreground);
 }

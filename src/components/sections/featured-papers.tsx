@@ -29,7 +29,7 @@ const papers = [
     report: "https://drive.google.com/file/d/1snNl9Nt9Uxi1D-UBFFYdncyzJrF40_NS/view",
   },
   {
-    award: { ...awards2026.special[1], title: `UTAR ${awards2026.special[1].title}` },
+    award: awards2026.special[1],
     mentorId: "llm-personality-emotion",
     field: "AI & computing",
     title: "Large Language Models for Emotion Understanding",
@@ -60,11 +60,8 @@ export function FeaturedPapers() {
                   width={640} height={829} loading="lazy" decoding="async" />
                 <span className={styles.read}>Read paper <ArrowUpRight size={16} aria-hidden="true" /></span>
               </a>
-              <div className={styles.award}>
-                <p>{award.title}</p>
-                <span>{field}</span>
-              </div>
               <h3><a href={boardUrl(award.team.projectId)}>{title}</a></h3>
+              <p className={styles.field}>{field}</p>
               <p className={styles.mentor}>Mentored by {projects.find(project => project.id === mentorId)?.mentor}</p>
             </article>
           ))}
