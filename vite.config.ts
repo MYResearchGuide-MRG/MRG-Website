@@ -61,6 +61,12 @@ function legacySite(): Plugin {
 
 function serveProjectCovers(server: ViteDevServer | PreviewServer) {
   server.middlewares.use(async (req, res, next) => {
+    if (req.url?.split("?")[0] === "/api/testimonial-portrait") {
+      // @ts-expect-error Shared JavaScript handler also runs on Vercel.
+      const { testimonialPortraitHandler } = await import("./server/testimonial-portrait.mjs")
+      await testimonialPortraitHandler(req, res, server.config.env)
+      return
+    }
     if (req.url?.split("?")[0] !== "/api/project-cover") return next()
     // @ts-expect-error Shared JavaScript handler also runs on Vercel.
     const { projectCoverHandler } = await import("./server/project-cover.mjs")

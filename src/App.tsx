@@ -7,11 +7,11 @@ import { SignOutDialog } from "@/components/layout/sign-out-dialog"
 import { Hero } from "@/components/sections/hero"
 import { Results } from "@/components/sections/results"
 import { Partners } from "@/components/sections/partners"
-import { Projects, ProjectsCatalogue } from "@/components/sections/projects"
+import { ProjectsCatalogue } from "@/components/sections/projects"
+import { FeaturedPapers } from "@/components/sections/featured-papers"
 import { About } from "@/components/sections/about"
-import { ColumnBand } from "@/components/sections/column-band"
-import { DemoDayFeature } from "@/components/sections/demo-day-feature"
 import { Eligibility } from "@/components/sections/eligibility"
+import { Testimonials } from "@/components/sections/testimonials"
 import { Faq } from "@/components/sections/faq"
 import { StayConnected } from "@/components/sections/stay-connected"
 import { TimelineSection } from "@/components/sections/timeline"
@@ -190,10 +190,9 @@ function App() {
                   two things most visitors come to find out. */}
               <About />
               <TimelineSection />
-              <Projects />
-              <DemoDayFeature />
+              <FeaturedPapers />
+              <Testimonials />
               <Eligibility />
-              <ColumnBand />
               <Faq />
               <StayConnected />
             </>

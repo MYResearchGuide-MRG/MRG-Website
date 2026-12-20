@@ -1,0 +1,75 @@
+import { ArrowUpRight } from "lucide-react"
+import { awards2026 } from "@/data/awards-2026"
+import { projects } from "@/data/competition-data"
+import { boardUrl, libraryHash } from "../projectboard/paths"
+import styles from "./featured-papers.module.css"
+
+// First-page previews of the teams' publicly shared final reports.
+const papers = [
+  {
+    award: awards2026.champion,
+    mentorId: "microalgae-harvesting",
+    field: "Chemistry",
+    cover: "c-1",
+    report: "https://drive.google.com/file/d/1emZbnpjXr_Oi9UA_Gu0E34pwdYKnNqZx/view",
+  },
+  {
+    award: awards2026.main[1],
+    mentorId: "space-of-trees",
+    field: "Mathematics",
+    cover: "m-1",
+    report: "https://drive.google.com/file/d/1jLgqNABtwMC-VmQC2gPwuWn1m8nhhEM9/view",
+  },
+  {
+    award: awards2026.special[0],
+    mentorId: "active-suspension-nonlinearities",
+    field: "Control engineering",
+    title: "A Comparative Study of a Data-Driven Systematic Approach and an Ad-Hoc Approach to PID Tuning",
+    cover: "i-2b",
+    report: "https://drive.google.com/file/d/1snNl9Nt9Uxi1D-UBFFYdncyzJrF40_NS/view",
+  },
+  {
+    award: { ...awards2026.special[1], title: `UTAR ${awards2026.special[1].title}` },
+    mentorId: "llm-personality-emotion",
+    field: "AI & computing",
+    title: "Large Language Models for Emotion Understanding",
+    cover: "a-2",
+    report: "https://drive.google.com/file/d/1CPmskBGtCWS-EPaOJ9pV4mCQC3gozSYV/view",
+  },
+]
+
+export function FeaturedPapers() {
+  return (
+    <section id="projects" aria-labelledby="featured-papers-heading" className={`section-y ${styles.section}`}>
+      <div className="content-container">
+        <div className={styles.heading}>
+          <div>
+            <h2 id="featured-papers-heading" className="display-lg">2026 projects</h2>
+            <p>A selection of award-winning research from our first cohort.</p>
+          </div>
+          <a className={styles.archive} href={libraryHash}>
+            Browse the Project Archive <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+        <div className={styles.papers}>
+          {papers.map(({ award, mentorId, field, title = award.team.project, cover, report }) => (
+            <article className={styles.paper} key={award.team.code}>
+              <a className={styles.preview} href={report} target="_blank" rel="noopener noreferrer"
+                aria-label={`Read Team ${award.team.code}'s research paper: ${title} (opens in a new tab)`}>
+                <img src={`/papers/2026/${cover}.webp`} alt={`First page of ${title}`}
+                  width={640} height={829} loading="lazy" decoding="async" />
+                <span className={styles.read}>Read paper <ArrowUpRight size={16} aria-hidden="true" /></span>
+              </a>
+              <div className={styles.award}>
+                <p>{award.title}</p>
+                <span>{field}</span>
+              </div>
+              <h3><a href={boardUrl(award.team.projectId)}>{title}</a></h3>
+              <p className={styles.mentor}>Mentored by {projects.find(project => project.id === mentorId)?.mentor}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
