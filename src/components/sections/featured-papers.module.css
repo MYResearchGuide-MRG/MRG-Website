@@ -27,6 +27,20 @@
   font-size: 14px;
 }
 
+.archive:is(:hover, :focus-visible) span { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .archive[data-visible="true"] span {
+    animation: archiveUnderline 800ms var(--ease-out-quart);
+  }
+  .archive svg { transition: transform var(--duration-base) var(--ease-out-quart); }
+  .archive:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
+}
+
+@keyframes archiveUnderline {
+  40%, 60% { background-size: 100% 1px; }
+}
+
 .papers {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -93,7 +107,6 @@
   color: var(--color-muted-foreground);
 }
 .section a { cursor: pointer; }
-.archive:hover,
 .paper h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .section a:active { opacity: 0.75; }
 .section a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }

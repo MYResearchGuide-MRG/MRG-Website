@@ -1,4 +1,7 @@
+import { useRef } from "react"
+import { useInView } from "motion/react"
 import { ArrowUpRight } from "lucide-react"
+import { viewportOnce } from "@/components/motion/variants"
 import { awards2026 } from "@/data/awards-2026"
 import { projects } from "@/data/competition-data"
 import { boardUrl, libraryHash } from "../projectboard/paths"
@@ -39,6 +42,9 @@ const papers = [
 ]
 
 export function FeaturedPapers() {
+  const archiveRef = useRef<HTMLAnchorElement>(null)
+  const archiveVisible = useInView(archiveRef, viewportOnce)
+
   return (
     <section id="projects" aria-labelledby="featured-papers-heading" className={`section-y ${styles.section}`}>
       <div className="content-container">
@@ -47,8 +53,9 @@ export function FeaturedPapers() {
             <h2 id="featured-papers-heading" className="display-lg">2026 projects</h2>
             <p>A selection of award-winning research from our first cohort.</p>
           </div>
-          <a className={styles.archive} href={libraryHash}>
-            Browse the Project Archive <ArrowUpRight size={16} aria-hidden="true" />
+          <a ref={archiveRef} className={styles.archive} href={libraryHash} data-visible={archiveVisible}>
+            <span className="link-wipe">Browse the Project Archive</span>
+            <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
         <div className={styles.papers}>
