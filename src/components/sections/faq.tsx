@@ -1,7 +1,7 @@
 import { Accordion } from "radix-ui"
 import { ArrowUpRight } from "lucide-react"
 
-import { Reveal } from "@/components/motion/reveal"
+import { MaskedLines, Reveal } from "@/components/motion/reveal"
 import { faqs } from "@/data/competition-data"
 import { contactMailto } from "@/lib/site"
 import styles from "./faq.module.css"
@@ -20,15 +20,19 @@ export function Faq() {
     >
       <div className="content-container">
         <div className={styles.inner}>
-          <Reveal className={styles.intro}>
-            <h2 id="faq-heading">Frequently asked questions</h2>
-            <a href={contactMailto} className={styles.contact}>
-              <span className={styles.contactLabel}>
-                Still have a question? Get in touch
-              </span>
-              <ArrowUpRight size={15} aria-hidden />
-            </a>
-          </Reveal>
+          <div className={styles.intro}>
+            <h2 id="faq-heading">
+              <MaskedLines inView lines={["Frequently", "asked questions"]} />
+            </h2>
+            <Reveal delay={0.2}>
+              <a href={contactMailto} className={styles.contact}>
+                <span className={styles.contactLabel}>
+                  Still have a question? Get in touch
+                </span>
+                <ArrowUpRight size={15} aria-hidden />
+              </a>
+            </Reveal>
+          </div>
 
           <Reveal delay={0.06}>
             <Accordion.Root type="single" collapsible className={styles.list}>

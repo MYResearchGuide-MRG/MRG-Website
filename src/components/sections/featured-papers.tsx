@@ -1,6 +1,7 @@
 import { useRef } from "react"
 import { useInView } from "motion/react"
 import { ArrowUpRight } from "lucide-react"
+import { MaskedLines, RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { viewportOnce } from "@/components/motion/variants"
 import { awards2026 } from "@/data/awards-2026"
 import { projects } from "@/data/competition-data"
@@ -50,7 +51,9 @@ export function FeaturedPapers() {
       <div className="content-container">
         <div className={styles.heading}>
           <div>
-            <h2 id="featured-papers-heading" className="display-lg">2026 projects</h2>
+            <h2 id="featured-papers-heading" className="display-lg">
+              <MaskedLines inView lines={["2026 projects"]} />
+            </h2>
             <p>A selection of award-winning research from our first cohort.</p>
           </div>
           <a ref={archiveRef} className={styles.archive} href={libraryHash} data-visible={archiveVisible}>
@@ -58,9 +61,9 @@ export function FeaturedPapers() {
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
-        <div className={styles.papers}>
+        <RevealGroup as="div" className={styles.papers}>
           {papers.map(({ award, mentorId, field, title = award.team.project, cover, report }) => (
-            <article className={styles.paper} key={award.team.code}>
+            <RevealItem as="article" className={styles.paper} key={award.team.code}>
               <a className={styles.preview} href={report} target="_blank" rel="noopener noreferrer"
                 aria-label={`Read Team ${award.team.code}'s research paper: ${title} (opens in a new tab)`}>
                 <img src={`/papers/2026/${cover}.webp`} alt={`First page of ${title}`}
@@ -70,9 +73,9 @@ export function FeaturedPapers() {
               <h3><a href={boardUrl(award.team.projectId)}>{title}</a></h3>
               <p className={styles.field}>{field}</p>
               <p className={styles.mentor}>Mentored by {projects.find(project => project.id === mentorId)?.mentor}</p>
-            </article>
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </div>
     </section>
   )

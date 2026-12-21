@@ -121,16 +121,19 @@ export function RevealItem({
 
 /**
  * Splits a headline into lines, each masked and slid up independently.
- * Pass lines as an array of strings.
+ * Pass lines as an array of strings. `inView` waits for the headline to scroll
+ * into view, for headings that sit below the first screen.
  */
 export function MaskedLines({
   lines,
   className,
   lineClassName,
+  inView = false,
 }: {
   lines: string[]
   className?: string
   lineClassName?: string
+  inView?: boolean
 }) {
   const reduced = useReducedMotion()
 
@@ -150,10 +153,12 @@ export function MaskedLines({
     <motion.span
       className={className}
       initial="hidden"
-      animate="visible"
       variants={{
         visible: { transition: { staggerChildren: 0.075 } },
       }}
+      {...(inView
+        ? { whileInView: "visible", viewport: viewportOnce }
+        : { animate: "visible" })}
     >
       {lines.map((line, i) => (
         <span

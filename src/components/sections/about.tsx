@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import {
+  MaskedLines,
   Reveal,
   RevealGroup,
   RevealItem,
@@ -65,9 +66,9 @@ export function About() {
   return (
     <section id="about" className="section-y scroll-mt-24">
       <div className="content-container">
-        <Reveal>
-          <h2 className="display-lg">What is MYSSP?</h2>
-        </Reveal>
+        <h2 className="display-lg">
+          <MaskedLines inView lines={["What is MYSSP?"]} />
+        </h2>
 
         <RevealGroup as="ul" className="mt-10 grid gap-4 md:grid-cols-3">
           {facts.map((fact) => (
