@@ -124,9 +124,8 @@
   .heading { align-items: start; flex-direction: column; gap: 8px; }
 }
 @media (max-width: 540px) {
-  .actions { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
   .actions a { padding-inline: 8px; }
-  .actions a:first-child { grid-column: 1 / -1; }
   .papers { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .preview { padding: 28px 28px 0; }
   .heading { margin-bottom: 24px; }

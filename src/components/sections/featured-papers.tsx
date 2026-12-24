@@ -6,7 +6,7 @@ import { viewportOnce } from "@/components/motion/variants"
 import action from "@/components/ui/action-motion.module.css"
 import { awards2026 } from "@/data/awards-2026"
 import { projects } from "@/data/competition-data"
-import { awardsRouteHash, projectsRouteHash, resourcesRouteHash } from "@/lib/results"
+import { awardsRouteHash, resourcesRouteHash } from "@/lib/results"
 import { boardUrl, libraryHash } from "../projectboard/paths"
 import styles from "./featured-papers.module.css"
 
@@ -60,9 +60,6 @@ export function FeaturedPapers() {
             <div className={styles.actions}>
               <a href={awardsRouteHash} className={`btn-light ${action.light}`}>
                 See the awards <ArrowUpRight aria-hidden size={17} />
-              </a>
-              <a href={projectsRouteHash} className={`btn-dark ${action.dark}`}>
-                Projects <ArrowUpRight aria-hidden size={17} />
               </a>
               <a href={resourcesRouteHash} className={`btn-dark ${action.dark}`}>
                 Infopack <ArrowUpRight aria-hidden size={17} />

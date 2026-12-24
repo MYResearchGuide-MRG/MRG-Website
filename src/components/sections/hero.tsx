@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 import {
   motion,
   useInView,
@@ -20,6 +20,37 @@ import styles from "./hero.module.css"
 /** How far the page scrolls, as a share of the hero's height, before its
  * inset frame has opened to the page edge. */
 const OPEN_BY = 0.16
+const headline = ["Do real research", "before university."]
+
+function ArrivalHeadline() {
+  const title = useRef<HTMLSpanElement>(null)
+  useLayoutEffect(() => {
+    const letters = title.current!.querySelectorAll(":scope > span > span")
+    const animations = Array.from(letters, (letter, index) =>
+      letter.animate(
+        [{ opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0)" }],
+        {
+          delay: 70 + index * 9 + Math.random() * 420,
+          duration: 340,
+          easing: "ease-out",
+          fill: "backwards",
+        }
+      )
+    )
+    return () => animations.forEach((animation) => animation.cancel())
+  }, [])
+
+  return (
+    <span className={styles.headline} ref={title}>
+      {headline.map((line) => (
+        <span key={line} aria-hidden="true" className="block">
+          {Array.from(line, (letter, index) => <span key={index}>{letter}</span>)}
+        </span>
+      ))}
+      <span className="sr-only">{headline.join(" ")}</span>
+    </span>
+  )
+}
 
 /** How far the frame is still inset: 1 in its frame, 0 at the page edge. */
 function frameClosure(progress: number, reduced: boolean) {
@@ -42,6 +73,14 @@ export function Hero() {
   const student = phase.id === "applications" ? siteConfig.applicationFormUrl : forms.student
   const mentor = forms.mentor
   const reduced = useReducedMotion() === true
+  const [fromMrg] = useState(() => new URLSearchParams(location.search).get("from") === "mrg")
+  const arriving = fromMrg && !reduced
+  useEffect(() => {
+    if (!fromMrg) return
+    const url = new URL(location.href)
+    url.searchParams.delete("from")
+    history.replaceState(history.state, "", url)
+  }, [fromMrg])
   const section = useRef<HTMLElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const film = useRef<HTMLVideoElement>(null)
@@ -135,14 +174,12 @@ export function Hero() {
 
         <motion.div
           className={styles.copy}
+          data-arriving={arriving}
           style={{ y: copyY, opacity: copyOpacity }}
         >
           <h1 className="display-xl">
             <span className="sr-only">MYSSP: </span>
-            <MaskedLines
-              className={styles.headline}
-              lines={["Do real research", "before university."]}
-            />
+            {arriving ? <ArrivalHeadline /> : <MaskedLines className={styles.headline} lines={headline} />}
           </h1>
           <p className={styles.lede}>
             The Malaysia Science Scholar&rsquo;s Programme (MYSSP) pairs you

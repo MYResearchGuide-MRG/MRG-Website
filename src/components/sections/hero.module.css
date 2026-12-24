@@ -76,6 +76,20 @@
   color: #a8a8a8;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .copy[data-arriving="true"] > :not(h1) {
+    animation: arrive 480ms var(--ease-out-quart) 520ms backwards;
+  }
+  .copy[data-arriving="true"] > .actions,
+  .copy[data-arriving="true"] > .note {
+    animation-delay: 660ms;
+  }
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
 .lede {
   max-width: 34rem;
   margin: 1.75rem 0 0;
