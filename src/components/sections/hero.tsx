@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import {
   motion,
   useInView,
@@ -44,19 +44,6 @@ export function Hero() {
   const mentor = forms.mentor
   const reduced = useReducedMotion() === true
   const [fromMrg] = useState(() => new URLSearchParams(location.search).get("from") === "mrg")
-  const arriving = fromMrg && !reduced
-  const title = useRef<HTMLHeadingElement>(null)
-  useLayoutEffect(() => {
-    if (!arriving || !title.current?.animate) return
-    // Pick up the centred headline exactly where the MRG wipe leaves it.
-    const box = title.current.getBoundingClientRect()
-    const offset = (window.innerHeight - box.height) / 2 - box.top
-    const move = title.current.animate(
-      [{ transform: `translateY(${offset}px)` }, { transform: "translateY(0)" }],
-      { duration: 740, easing: "cubic-bezier(.22,.72,.25,1)" }
-    )
-    return () => move.cancel()
-  }, [arriving])
   useEffect(() => {
     if (!fromMrg) return
     const url = new URL(location.href)
@@ -66,7 +53,7 @@ export function Hero() {
   const section = useRef<HTMLElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const film = useRef<HTMLVideoElement>(null)
-  const inView = useInView(panel)
+  const inView = useInView(panel, { initial: fromMrg })
   const [paused, setPaused] = useState(false)
   // The network answers a pointer, so it only mounts where there is one.
   const [finePointer, setFinePointer] = useState(false)
@@ -132,7 +119,7 @@ export function Hero() {
   )
 
   return (
-    <section ref={section} className={styles.hero} data-arriving={arriving}>
+    <section ref={section} className={styles.hero} data-arriving={fromMrg}>
       <div ref={panel} className={`dark ${styles.panel}`}>
         <motion.div aria-hidden className={styles.film} style={{ scale }}>
           <video
@@ -158,9 +145,9 @@ export function Hero() {
           className={styles.copy}
           style={{ y: copyY, opacity: copyOpacity }}
         >
-          <h1 ref={title} className="display-xl">
+          <h1 className="display-xl">
             <span className="sr-only">MYSSP: </span>
-            {arriving ? (
+            {fromMrg ? (
               <span className={styles.headline}>
                 {headline.map((line) => <span className="block" key={line}>{line}</span>)}
               </span>

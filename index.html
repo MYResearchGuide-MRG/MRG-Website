@@ -102,16 +102,20 @@
       if (new URLSearchParams(location.search).get('from') === 'mrg' && !location.hash) {
         document.documentElement.dataset.fromMrg = ''
         new Image().src = '/media/library.webp'
+        document.addEventListener('DOMContentLoaded', () => {
+          const root = document.getElementById('root')
+          if (!root.hasChildNodes()) root.innerHTML = 'MYSSP could not load. <a href="/">Try again</a>'
+        })
       }
     </script>
+    <script type="module" blocking="render" src="/src/main.tsx"></script>
   </head>
   <body>
-    <div id="root">
-      <!-- Hold the last MRG frame until React paints the moving hero. -->
-      <div id="arrival" class="display-xl" aria-hidden="true">
-        Do real research<span>before university.</span>
-      </div>
-    </div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if (!document.documentElement.hasAttribute('data-from-mrg')) {
+        document.querySelector('script[blocking="render"]')?.removeAttribute('blocking')
+      }
+    </script>
+    <div id="root"></div>
   </body>
 </html>

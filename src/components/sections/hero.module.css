@@ -75,30 +75,6 @@
   color: #a8a8a8;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero[data-arriving="true"] .panel {
-    animation: frame 740ms var(--ease-out-quart);
-  }
-  :global(header):has(~ :global(main) > .hero[data-arriving="true"]) {
-    animation: headerIn 620ms var(--ease-out-quart) 90ms backwards;
-  }
-  .hero[data-arriving="true"] .copy > :not(h1),
-  .hero[data-arriving="true"] .corner {
-    animation: arrive 520ms var(--ease-out-quart) 220ms backwards;
-  }
-  .hero[data-arriving="true"] .copy > .actions { animation-delay: 330ms; }
-  .hero[data-arriving="true"] .copy > .note,
-  .hero[data-arriving="true"] .corner { animation-delay: 420ms; }
-}
-
-@keyframes frame {
-  from { clip-path: inset(calc(-1 * var(--header-height)) 0 0 round 0); }
-}
-@keyframes headerIn { from { transform: translateY(-100%); } }
-@keyframes arrive {
-  from { opacity: 0; transform: translateY(20px); }
-}
-
 .lede {
   max-width: 34rem;
   margin: 1.75rem 0 0;
