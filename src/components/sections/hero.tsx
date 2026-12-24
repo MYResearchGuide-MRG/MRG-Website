@@ -28,7 +28,7 @@ function frameClosure(progress: number, reduced: boolean) {
 }
 
 /**
- * Homepage hero: a rotating double helix, with the site's
+ * Homepage hero: students working in a library, with the site's
  * line network over it, in an inset scene. The headline says what the
  * programme offers; the header already carries the logo.
  *
@@ -139,8 +139,8 @@ export function Hero() {
             key={reduced ? "still" : "film"}
             ref={film}
             className={styles.video}
-            src={reduced ? undefined : "/media/strand.mp4"}
-            poster="/media/strand.webp"
+            src={reduced ? undefined : "/media/library.mp4"}
+            poster="/media/library.webp"
             muted
             loop
             playsInline

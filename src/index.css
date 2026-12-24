@@ -16,11 +16,11 @@
   line-height: 1.16;
   color: white;
   background:
-    radial-gradient(ellipse at center, #20050ef5, #280610ab 42%, transparent 84%),
-    radial-gradient(circle, transparent 1px, #300813 1.8px) 0 0 / 5px 5px,
-    #300813 url('/media/strand.webp') center / cover;
+    radial-gradient(ellipse at center, #080507ec, #0b050994 42%, transparent 84%),
+    radial-gradient(circle, transparent 1px, #15040a 1.8px) 0 0 / 5px 5px,
+    #15040a url('/media/library.webp') center / cover;
 }
-#arrival span { color: #ffd47b; }
+#arrival span { color: #a8a8a8; }
 
 /* --------------------------------------------------------------------------
    Design tokens

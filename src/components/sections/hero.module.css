@@ -17,7 +17,7 @@
   justify-content: center;
   min-height: calc(100svh - var(--header-height));
   padding: calc(4rem + var(--gutter)) calc(1.25rem + var(--gutter));
-  background: #300813;
+  background: #15040a;
   color: #fff;
   text-align: center;
   clip-path: inset(
@@ -35,7 +35,7 @@
 
 .film {
   top: calc(-1 * var(--header-height));
-  background: #300813;
+  background: #15040a;
   pointer-events: none;
 }
 
@@ -55,7 +55,7 @@
 
 /* A quiet reading area over the moving dots. */
 .veil {
-  background: radial-gradient(ellipse at center, #20050ef5, #280610ab 42%, transparent 84%);
+  background: radial-gradient(ellipse at center, #080507ec, #0b050994 42%, transparent 84%);
 }
 
 .copy {
@@ -72,7 +72,7 @@
   line-height: 1.16;
 }
 .headline > span:nth-child(2) {
-  color: #ffd47b;
+  color: #a8a8a8;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -104,7 +104,7 @@
   margin: 1.75rem 0 0;
   font-size: 1rem;
   line-height: 1.65;
-  color: #f6e8df;
+  color: #d4d4d4;
   text-wrap: balance;
 }
 
@@ -116,12 +116,9 @@
 }
 
 .actions button:disabled {
-  opacity: 0.82;
+  opacity: 0.75;
   pointer-events: none;
 }
-
-.actions > :first-child { background: #ffd47b; color: #370914; }
-.actions > :last-child { background: #410d1d; border-color: #ad7359; color: #ffe4af; }
 
 .note a {
   color: white;
@@ -134,8 +131,7 @@
   margin: 1.25rem 0 0;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: #fff5e4;
-  text-shadow: 0 1px 4px #24030a;
+  color: #d4d4d4;
   text-wrap: balance;
 }
 
@@ -154,8 +150,7 @@
   gap: 0.5rem;
   min-height: 44px;
   font-size: 0.875rem;
-  color: #fff5e4;
-  text-shadow: 0 1px 4px #24030a;
+  color: #d4d4d4;
 }
 .about:hover {
   color: #fff;
