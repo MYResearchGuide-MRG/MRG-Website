@@ -98,11 +98,20 @@
         ]
       }
     </script>
-    <!-- Dark before the first paint, independent of saved or system theme. -->
-
+    <script>
+      if (new URLSearchParams(location.search).get('from') === 'mrg' && !location.hash) {
+        document.documentElement.dataset.fromMrg = ''
+        new Image().src = '/media/strand.webp'
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Hold the last MRG frame until React paints the moving hero. -->
+      <div id="arrival" class="display-xl" aria-hidden="true">
+        Do real research<span>before university.</span>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

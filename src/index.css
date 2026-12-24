@@ -5,6 +5,23 @@
 
 @custom-variant dark (&:is(.dark *));
 
+#arrival { display: none; }
+[data-from-mrg] #arrival {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  padding-inline: 20px;
+  text-align: center;
+  line-height: 1.16;
+  color: white;
+  background:
+    radial-gradient(ellipse at center, #20050ef5, #280610ab 42%, transparent 84%),
+    radial-gradient(circle, transparent 1px, #300813 1.8px) 0 0 / 5px 5px,
+    #300813 url('/media/strand.webp') center / cover;
+}
+#arrival span { color: #ffd47b; }
+
 /* --------------------------------------------------------------------------
    Design tokens
 

@@ -3,8 +3,10 @@
    scrolls: 1 while the scene sits in its frame, 0 once it has opened to the
    page edge. */
 .hero {
+  --header-height: 62px;
   --gutter: 0.75rem;
-  padding-top: 62px;
+  overflow: clip;
+  padding-top: var(--header-height);
 }
 
 .panel {
@@ -13,10 +15,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: calc(100svh - 62px);
+  min-height: calc(100svh - var(--header-height));
   padding: calc(4rem + var(--gutter)) calc(1.25rem + var(--gutter));
-  overflow: hidden;
-  background: #000;
+  background: #300813;
   color: #fff;
   text-align: center;
   clip-path: inset(
@@ -33,6 +34,8 @@
 }
 
 .film {
+  top: calc(-1 * var(--header-height));
+  background: #300813;
   pointer-events: none;
 }
 
@@ -40,7 +43,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 38% 50%;
+  mask-image: radial-gradient(circle, black 1px, transparent 1.8px);
+  mask-size: 5px 5px;
 }
 
 /* The line network rides over the film at low opacity, so the two dot
@@ -51,12 +55,7 @@
 
 /* A quiet reading area over the moving dots. */
 .veil {
-  background: radial-gradient(
-    ellipse at center,
-    rgb(0 0 0 / 88%) 0%,
-    rgb(0 0 0 / 60%) 40%,
-    transparent 82%
-  );
+  background: radial-gradient(ellipse at center, #20050ef5, #280610ab 42%, transparent 84%);
 }
 
 .copy {
@@ -73,21 +72,31 @@
   line-height: 1.16;
 }
 .headline > span:nth-child(2) {
-  color: #a8a8a8;
+  color: #ffd47b;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .copy[data-arriving="true"] > :not(h1) {
-    animation: arrive 480ms var(--ease-out-quart) 520ms backwards;
+  .hero[data-arriving="true"] .panel {
+    animation: frame 740ms var(--ease-out-quart);
   }
-  .copy[data-arriving="true"] > .actions,
-  .copy[data-arriving="true"] > .note {
-    animation-delay: 660ms;
+  :global(header):has(~ :global(main) > .hero[data-arriving="true"]) {
+    animation: headerIn 620ms var(--ease-out-quart) 90ms backwards;
   }
+  .hero[data-arriving="true"] .copy > :not(h1),
+  .hero[data-arriving="true"] .corner {
+    animation: arrive 520ms var(--ease-out-quart) 220ms backwards;
+  }
+  .hero[data-arriving="true"] .copy > .actions { animation-delay: 330ms; }
+  .hero[data-arriving="true"] .copy > .note,
+  .hero[data-arriving="true"] .corner { animation-delay: 420ms; }
 }
 
+@keyframes frame {
+  from { clip-path: inset(calc(-1 * var(--header-height)) 0 0 round 0); }
+}
+@keyframes headerIn { from { transform: translateY(-100%); } }
 @keyframes arrive {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(20px); }
 }
 
 .lede {
@@ -95,7 +104,7 @@
   margin: 1.75rem 0 0;
   font-size: 1rem;
   line-height: 1.65;
-  color: #d4d4d4;
+  color: #f6e8df;
   text-wrap: balance;
 }
 
@@ -107,9 +116,12 @@
 }
 
 .actions button:disabled {
-  opacity: 0.75;
+  opacity: 0.82;
   pointer-events: none;
 }
+
+.actions > :first-child { background: #ffd47b; color: #370914; }
+.actions > :last-child { background: #410d1d; border-color: #ad7359; color: #ffe4af; }
 
 .note a {
   color: white;
@@ -122,7 +134,8 @@
   margin: 1.25rem 0 0;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: #d4d4d4;
+  color: #fff5e4;
+  text-shadow: 0 1px 4px #24030a;
   text-wrap: balance;
 }
 
@@ -141,7 +154,8 @@
   gap: 0.5rem;
   min-height: 44px;
   font-size: 0.875rem;
-  color: #d4d4d4;
+  color: #fff5e4;
+  text-shadow: 0 1px 4px #24030a;
 }
 .about:hover {
   color: #fff;
@@ -178,10 +192,7 @@
 @media (min-width: 640px) {
   .hero {
     --gutter: 1.5rem;
-    padding-top: 70px;
-  }
-  .panel {
-    min-height: calc(100svh - 70px);
+    --header-height: 70px;
   }
   .lede {
     font-size: 1.125rem;

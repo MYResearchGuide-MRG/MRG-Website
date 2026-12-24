@@ -22,43 +22,13 @@ import styles from "./hero.module.css"
 const OPEN_BY = 0.16
 const headline = ["Do real research", "before university."]
 
-function ArrivalHeadline() {
-  const title = useRef<HTMLSpanElement>(null)
-  useLayoutEffect(() => {
-    const letters = title.current!.querySelectorAll(":scope > span > span")
-    const animations = Array.from(letters, (letter, index) =>
-      letter.animate(
-        [{ opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0)" }],
-        {
-          delay: 70 + index * 9 + Math.random() * 420,
-          duration: 340,
-          easing: "ease-out",
-          fill: "backwards",
-        }
-      )
-    )
-    return () => animations.forEach((animation) => animation.cancel())
-  }, [])
-
-  return (
-    <span className={styles.headline} ref={title}>
-      {headline.map((line) => (
-        <span key={line} aria-hidden="true" className="block">
-          {Array.from(line, (letter, index) => <span key={index}>{letter}</span>)}
-        </span>
-      ))}
-      <span className="sr-only">{headline.join(" ")}</span>
-    </span>
-  )
-}
-
 /** How far the frame is still inset: 1 in its frame, 0 at the page edge. */
 function frameClosure(progress: number, reduced: boolean) {
   return reduced ? 1 : Math.max(0, 1 - progress / OPEN_BY)
 }
 
 /**
- * Homepage hero: the research film from MYResearchGuide, with the site's
+ * Homepage hero: a rotating double helix, with the site's
  * line network over it, in an inset scene. The headline says what the
  * programme offers; the header already carries the logo.
  *
@@ -75,6 +45,18 @@ export function Hero() {
   const reduced = useReducedMotion() === true
   const [fromMrg] = useState(() => new URLSearchParams(location.search).get("from") === "mrg")
   const arriving = fromMrg && !reduced
+  const title = useRef<HTMLHeadingElement>(null)
+  useLayoutEffect(() => {
+    if (!arriving || !title.current?.animate) return
+    // Pick up the centred headline exactly where the MRG wipe leaves it.
+    const box = title.current.getBoundingClientRect()
+    const offset = (window.innerHeight - box.height) / 2 - box.top
+    const move = title.current.animate(
+      [{ transform: `translateY(${offset}px)` }, { transform: "translateY(0)" }],
+      { duration: 740, easing: "cubic-bezier(.22,.72,.25,1)" }
+    )
+    return () => move.cancel()
+  }, [arriving])
   useEffect(() => {
     if (!fromMrg) return
     const url = new URL(location.href)
@@ -150,15 +132,15 @@ export function Hero() {
   )
 
   return (
-    <section ref={section} className={styles.hero}>
+    <section ref={section} className={styles.hero} data-arriving={arriving}>
       <div ref={panel} className={`dark ${styles.panel}`}>
         <motion.div aria-hidden className={styles.film} style={{ scale }}>
           <video
             key={reduced ? "still" : "film"}
             ref={film}
             className={styles.video}
-            src={reduced ? undefined : "/media/research-montage-dots-dense.mp4"}
-            poster="/media/research-montage-dots-start.webp"
+            src={reduced ? undefined : "/media/strand.mp4"}
+            poster="/media/strand.webp"
             muted
             loop
             playsInline
@@ -174,12 +156,15 @@ export function Hero() {
 
         <motion.div
           className={styles.copy}
-          data-arriving={arriving}
           style={{ y: copyY, opacity: copyOpacity }}
         >
-          <h1 className="display-xl">
+          <h1 ref={title} className="display-xl">
             <span className="sr-only">MYSSP: </span>
-            {arriving ? <ArrivalHeadline /> : <MaskedLines className={styles.headline} lines={headline} />}
+            {arriving ? (
+              <span className={styles.headline}>
+                {headline.map((line) => <span className="block" key={line}>{line}</span>)}
+              </span>
+            ) : <MaskedLines className={styles.headline} lines={headline} />}
           </h1>
           <p className={styles.lede}>
             The Malaysia Science Scholar&rsquo;s Programme (MYSSP) pairs you
