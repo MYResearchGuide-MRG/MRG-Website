@@ -13,7 +13,7 @@ import { MaskedLines } from "@/components/motion/reveal"
 import { CountdownPill } from "@/components/results-countdown"
 import action from "@/components/ui/action-motion.module.css"
 import { usePhase } from "@/lib/phase"
-import { projectsRouteHash, resourcesRouteHash } from "@/lib/results"
+import { siteConfig } from "@/lib/site"
 import { NeuronBackdrop } from "./backdrops/neuron-backdrop"
 import styles from "./hero.module.css"
 
@@ -38,6 +38,9 @@ function frameClosure(progress: number, reduced: boolean) {
  */
 export function Hero() {
   const phase = usePhase()
+  const forms = siteConfig.nextCohortForms
+  const student = phase.id === "applications" ? siteConfig.applicationFormUrl : forms.student
+  const mentor = forms.mentor
   const reduced = useReducedMotion() === true
   const section = useRef<HTMLElement>(null)
   const panel = useRef<HTMLDivElement>(null)
@@ -147,33 +150,25 @@ export function Hero() {
             It&rsquo;s free, and no research experience is needed.
           </p>
           <div className={styles.actions}>
-            {phase.cta ? (
-              <a
-                href={phase.cta.href}
-                className={`btn-light ${action.light}`}
-                {...(phase.cta.external
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-              >
-                {phase.cta.label}
-                <ArrowUpRight aria-hidden size={17} />
+            {[
+              { label: "Apply as a student", href: student, style: "btn-light", motion: action.light },
+              { label: "Apply as a mentor", href: mentor, style: "btn-dark", motion: action.dark },
+            ].map(({ label, href, style, motion }) => href ? (
+              <a key={label} href={href} className={`${style} ${motion}`} target="_blank" rel="noopener noreferrer">
+                {label} <ArrowUpRight aria-hidden size={17} />
               </a>
             ) : (
-              <CountdownPill />
-            )}
-            <div className={styles.secondary}>
-              <a href={projectsRouteHash} className={`btn-dark ${action.dark}`}>
-                Projects <ArrowUpRight aria-hidden size={17} />
-              </a>
-              <a
-                href={resourcesRouteHash}
-                className={`btn-dark ${action.dark}`}
-              >
-                Infopack <ArrowUpRight aria-hidden size={17} />
-              </a>
-            </div>
+              <button key={label} type="button" disabled className={style}>{label}</button>
+            ))}
           </div>
-          <p className={styles.note}>{phase.note}</p>
+          {phase.id === "review" ? (
+            <CountdownPill className="mt-5" />
+          ) : (!student || !mentor) && (
+            <p className={styles.note}>
+              {student ? "Mentor applications" : mentor ? "Student applications" : "Applications"} are closed.{" "}
+              <a href={siteConfig.mailingListUrl} target="_blank" rel="noopener noreferrer">Get updates</a>
+            </p>
+          )}
         </motion.div>
 
         <div className={styles.corner}>

@@ -3,8 +3,10 @@ import { useInView } from "motion/react"
 import { ArrowUpRight } from "lucide-react"
 import { MaskedLines, RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { viewportOnce } from "@/components/motion/variants"
+import action from "@/components/ui/action-motion.module.css"
 import { awards2026 } from "@/data/awards-2026"
 import { projects } from "@/data/competition-data"
+import { awardsRouteHash, projectsRouteHash, resourcesRouteHash } from "@/lib/results"
 import { boardUrl, libraryHash } from "../projectboard/paths"
 import styles from "./featured-papers.module.css"
 
@@ -55,6 +57,17 @@ export function FeaturedPapers() {
               <MaskedLines inView lines={["2026 projects"]} />
             </h2>
             <p>A selection of award-winning research from our first cohort.</p>
+            <div className={styles.actions}>
+              <a href={awardsRouteHash} className={`btn-light ${action.light}`}>
+                See the awards <ArrowUpRight aria-hidden size={17} />
+              </a>
+              <a href={projectsRouteHash} className={`btn-dark ${action.dark}`}>
+                Projects <ArrowUpRight aria-hidden size={17} />
+              </a>
+              <a href={resourcesRouteHash} className={`btn-dark ${action.dark}`}>
+                Infopack <ArrowUpRight aria-hidden size={17} />
+              </a>
+            </div>
           </div>
           <a ref={archiveRef} className={styles.archive} href={libraryHash} data-visible={archiveVisible}>
             <span className="link-wipe">Browse the Project Archive</span>
