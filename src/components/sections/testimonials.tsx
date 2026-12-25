@@ -1,5 +1,6 @@
 import { useRef } from "react"
 import { useInView } from "motion/react"
+import { MaskedLines } from "@/components/motion/reveal"
 import { TestimonialsSection } from "@/components/ui/testimonials-3"
 
 // Selected 2026 Cohort 01 feedback, lightly edited for length and clarity.
@@ -102,7 +103,7 @@ export function Testimonials() {
     >
       <div className="content-container">
         <h2 id="testimonials-heading" className="display-lg mb-12 text-left sm:mb-16">
-          Participant testimonials
+          <MaskedLines inView lines={["Participant testimonials"]} />
         </h2>
         <TestimonialsSection
           testimonials={testimonials.map(({ portrait, ...testimonial }) => ({

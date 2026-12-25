@@ -100,6 +100,14 @@ export default defineConfig({
     tailwindcss(),
     legacySite(),
     {
+      // Vite rebuilds the entry tag without the source's blocking attribute.
+      name: "preserve-render-blocking-entry",
+      apply: "build",
+      transformIndexHtml(html) {
+        return html.replace('<script type="module"', '<script type="module" blocking="render"')
+      },
+    },
+    {
       name: "canva-share-links",
       configureServer(server) {
         server.middlewares.use((req, res, next) => {

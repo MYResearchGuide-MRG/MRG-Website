@@ -1,141 +1,204 @@
-import { motion, useReducedMotion } from "motion/react"
+import { useCallback, useEffect, useRef, useState } from "react"
+import {
+  motion,
+  useInView,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react"
+import { ArrowDown, ArrowUpRight, Pause, Play } from "lucide-react"
 
-import { ArrowUpRight } from "lucide-react"
+import { MaskedLines } from "@/components/motion/reveal"
 import { CountdownPill } from "@/components/results-countdown"
-import { NeuronBackdrop } from "./backdrops/neuron-backdrop"
-import { easeOutExpo } from "@/components/motion/variants"
-import { MysspLogo } from "@/components/layout/myssp-logo"
-import { BookGlyph } from "@/components/icons/book-glyph"
-import { siteConfig } from "@/lib/site"
 import action from "@/components/ui/action-motion.module.css"
 import { usePhase } from "@/lib/phase"
-import { projectsRouteHash, resourcesRouteHash } from "@/lib/results"
-export function Hero() {
-  const reduced = useReducedMotion()
-  const phase = usePhase()
+import { siteConfig } from "@/lib/site"
+import { NeuronBackdrop } from "./backdrops/neuron-backdrop"
+import styles from "./hero.module.css"
 
-  const fade = (delay: number) =>
-    reduced
-      ? {}
-      : {
-          initial: { opacity: 0, y: 14 },
-          animate: { opacity: 1, y: 0 },
-          transition: { delay, duration: 0.7, ease: easeOutExpo },
+/** How far the page scrolls, as a share of the hero's height, before its
+ * inset frame has opened to the page edge. */
+const OPEN_BY = 0.16
+const headline = ["Do real research", "before university."]
+
+/** How far the frame is still inset: 1 in its frame, 0 at the page edge. */
+function frameClosure(progress: number, reduced: boolean) {
+  return reduced ? 1 : Math.max(0, 1 - progress / OPEN_BY)
+}
+
+/**
+ * Homepage hero: students working in a library, with the site's
+ * line network over it, in an inset scene. The headline says what the
+ * programme offers; the header already carries the logo.
+ *
+ * As the page scrolls away, the frame opens to the page edge, the film draws
+ * back and brightens, and the copy leaves ahead of it, so the scene hands off
+ * to the content instead of ending at a hard edge. All of that is skipped
+ * under reduced motion, which also holds the film on its poster.
+ */
+export function Hero() {
+  const phase = usePhase()
+  const forms = siteConfig.nextCohortForms
+  const student = phase.id === "applications" ? siteConfig.applicationFormUrl : forms.student
+  const mentor = forms.mentor
+  const reduced = useReducedMotion() === true
+  const [fromMrg] = useState(() => new URLSearchParams(location.search).get("from") === "mrg")
+  useEffect(() => {
+    if (!fromMrg) return
+    const url = new URL(location.href)
+    url.searchParams.delete("from")
+    history.replaceState(history.state, "", url)
+  }, [fromMrg])
+  const section = useRef<HTMLElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
+  const film = useRef<HTMLVideoElement>(null)
+  const inView = useInView(panel, { initial: fromMrg })
+  const [paused, setPaused] = useState(false)
+  // The network answers a pointer, so it only mounts where there is one.
+  const [finePointer, setFinePointer] = useState(false)
+
+  const { scrollYProgress } = useScroll({
+    target: section,
+    offset: ["start start", "end start"],
+  })
+
+  const applyFrame = useCallback(
+    (progress: number) => {
+      panel.current?.style.setProperty(
+        "--closed",
+        String(frameClosure(progress, reduced))
+      )
+    },
+    [reduced]
+  )
+  useMotionValueEvent(scrollYProgress, "change", applyFrame)
+  useEffect(() => {
+    applyFrame(scrollYProgress.get())
+  }, [applyFrame, scrollYProgress])
+
+  useEffect(() => {
+    const query = window.matchMedia("(hover: hover) and (pointer: fine)")
+    const update = () => setFinePointer(query.matches)
+    update()
+    query.addEventListener("change", update)
+    return () => query.removeEventListener("change", update)
+  }, [])
+
+  useEffect(() => {
+    const video = film.current
+    if (!video || reduced || paused || !inView) return
+    const sync = () => {
+      if (document.hidden) return video.pause()
+      void video.play().catch((error: unknown) => {
+        // Autoplay blocked: keep the poster and offer the play control.
+        if (error instanceof DOMException && error.name === "NotAllowedError") {
+          setPaused(true)
         }
+      })
+    }
+    sync()
+    document.addEventListener("visibilitychange", sync)
+    return () => {
+      document.removeEventListener("visibilitychange", sync)
+      video.pause()
+    }
+  }, [paused, reduced, inView])
+
+  const scale = useTransform(scrollYProgress, [0, 1], [1, reduced ? 1 : 1.14])
+  const veil = useTransform(
+    scrollYProgress,
+    [0.15, 0.65],
+    [1, reduced ? 1 : 0.45]
+  )
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, reduced ? 0 : 110])
+  const copyOpacity = useTransform(
+    scrollYProgress,
+    [0.3, 0.75],
+    [1, reduced ? 1 : 0]
+  )
 
   return (
-    // The hero is an inset panel rather than a full-bleed band: a rounded card
-    // a step darker than the page, so the page reads as sitting around it. It
-    // starts a gutter below the header bar (62px, 70px from sm) rather than
-    // butting against it, so it reads as a card floating on the page instead
-    // of being cut off by the header, and shares the header's side gutter.
-    // Behind it is the interactive line network, which follows the theme.
-    <section className="px-3 pt-[calc(62px+0.75rem)] pb-3 sm:px-6 sm:pt-[calc(70px+0.75rem)]">
-      <div className="relative flex min-h-[calc(100svh-62px-1.5rem)] flex-col overflow-hidden rounded-2xl bg-muted pt-12 text-foreground sm:min-h-[calc(100svh-70px-1.5rem)] dark:bg-black">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 overflow-hidden"
+    <section ref={section} className={styles.hero} data-arriving={fromMrg}>
+      <div ref={panel} className={`dark ${styles.panel}`}>
+        <motion.div aria-hidden className={styles.film} style={{ scale }}>
+          <video
+            key={reduced ? "still" : "film"}
+            ref={film}
+            className={styles.video}
+            src={reduced ? undefined : "/media/library.mp4"}
+            poster="/media/library.webp"
+            muted
+            loop
+            playsInline
+            preload="none"
+          />
+          {finePointer && !reduced && !paused && inView && (
+            <div className={styles.network}>
+              <NeuronBackdrop />
+            </div>
+          )}
+          <motion.div className={styles.veil} style={{ opacity: veil }} />
+        </motion.div>
+
+        <motion.div
+          className={styles.copy}
+          style={{ y: copyY, opacity: copyOpacity }}
         >
-          <NeuronBackdrop />
-        </div>
-
-        <div className="relative content-container flex flex-1 flex-col items-center justify-center pb-12 text-center">
-          {/* Display headline. Its own entrance — scale+fade rather than the
-            plain fade() used below — since it's the hero's signature mark,
-            not another line of supporting copy. */}
-          <motion.h1
-            initial={reduced ? false : { opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.3, ease: easeOutExpo }}
-          >
-            {/* The heading is a wordmark image, so the page's most important
-              heading carried no actual text — search engines had only the alt
-              attribute to work from. The real heading now lives in text and the
-              logo is decorative, which also stops screen readers announcing the
-              same name twice. sr-only does not affect layout. */}
-            <span className="sr-only">
-              Malaysia Science Scholar&rsquo;s Programme (MYSSP) 2026 &mdash;
-              science research mentorship for Malaysian pre-university students
-            </span>
-            <MysspLogo alt="" className="h-auto w-full max-w-[480px]" />
-          </motion.h1>
-
-          {/* Set like MYResearchGuide's hero description: Inter at a regular
-            weight, soft white, with generous leading. */}
-          <motion.p
-            className="mt-7 max-w-[600px] text-[15px] leading-[1.65] font-normal text-pretty text-[#dedede] md:mt-8 md:text-base"
-            {...fade(0.5)}
-          >
-            Welcome to the Malaysia Science Scholar&rsquo;s Programme (MYSSP),
-            Malaysia&rsquo;s first science research programme for pre-university
-            students.
-            <br />
-            Created by{" "}
-            <a
-              href={siteConfig.mainSiteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-wipe text-white"
-            >
-              MYResearchGuide
-            </a>
-            , MYSSP is an{" "}
-            <strong className="font-medium text-white">
-              8-week free mentorship programme pairing students with experienced
-              researchers
-            </strong>{" "}
-            under a selection of STEM-based projects.
-          </motion.p>
-
-          {/* <motion.p
-          className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground md:mx-auto"
-          {...fade(0.55)}
-        >
-          For further information, refer to our participant information pack
-          below. Applications close September 10th.
-        </motion.p> */}
-
-          {/* The status line and lead button are the only parts of the page
-            that change with the programme phase. Everything else is the same
-            all year. */}
-          <motion.div
-            className="mt-10 flex flex-col items-center gap-4"
-            {...fade(0.6)}
-          >
-            <p className="inline-flex items-center gap-2 text-sm text-foreground">
-              <BookGlyph className="size-4 shrink-0 text-white" />
-              {phase.note}
-            </p>
-            {phase.cta ? (
-              <a
-                href={phase.cta.href}
-                className={`btn-light ${action.light}`}
-                {...(phase.cta.external
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-              >
-                {phase.cta.label}
-                <ArrowUpRight aria-hidden className="size-[17px] shrink-0" />
+          <h1 className="display-xl">
+            <span className="sr-only">MYSSP: </span>
+            {fromMrg ? (
+              <span className={styles.headline}>
+                {headline.map((line) => <span className="block" key={line}>{line}</span>)}
+              </span>
+            ) : <MaskedLines className={styles.headline} lines={headline} />}
+          </h1>
+          <p className={styles.lede}>
+            The Malaysia Science Scholar&rsquo;s Programme (MYSSP) pairs you
+            with an experienced researcher for eight weeks on a STEM project.
+            It&rsquo;s free, and no research experience is needed.
+          </p>
+          <div className={styles.actions}>
+            {[
+              { label: "Apply as a student", href: student, style: "btn-light", motion: action.light },
+              { label: "Apply as a mentor", href: mentor, style: "btn-dark", motion: action.dark },
+            ].map(({ label, href, style, motion }) => href ? (
+              <a key={label} href={href} className={`${style} ${motion}`} target="_blank" rel="noopener noreferrer">
+                {label} <ArrowUpRight aria-hidden size={17} />
               </a>
             ) : (
-              <CountdownPill />
-            )}
-            {/* Two quieter routes into the site under the lead button, in
-                MYResearchGuide's white-and-outlined button pair. */}
-            <div className="flex flex-wrap justify-center gap-3">
-              <a href={projectsRouteHash} className={`btn-dark ${action.dark}`}>
-                Projects
-                <ArrowUpRight aria-hidden className="size-[17px] shrink-0" />
-              </a>
-              <a
-                href={resourcesRouteHash}
-                className={`btn-dark ${action.dark}`}
-              >
-                Infopack
-                <ArrowUpRight aria-hidden className="size-[17px] shrink-0" />
-              </a>
-            </div>
-          </motion.div>
+              <button key={label} type="button" disabled className={style}>{label}</button>
+            ))}
+          </div>
+          {phase.id === "review" ? (
+            <CountdownPill className="mt-5" />
+          ) : (!student || !mentor) && (
+            <p className={styles.note}>
+              {student ? "Mentor applications" : mentor ? "Student applications" : "Applications"} are closed.{" "}
+              <a href={siteConfig.mailingListUrl} target="_blank" rel="noopener noreferrer">Get updates</a>
+            </p>
+          )}
+        </motion.div>
+
+        <div className={styles.corner}>
+          <a href="#about" className={styles.about}>
+            <ArrowDown aria-hidden size={16} />
+            About MYSSP
+          </a>
+          {!reduced && (
+            <button
+              type="button"
+              className={styles.pause}
+              onClick={() => setPaused(!paused)}
+              aria-label={paused ? "Play background" : "Pause background"}
+            >
+              {paused ? (
+                <Play aria-hidden size={16} />
+              ) : (
+                <Pause aria-hidden size={16} />
+              )}
+            </button>
+          )}
         </div>
       </div>
     </section>

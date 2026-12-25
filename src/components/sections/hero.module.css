@@ -1,0 +1,177 @@
+/* Homepage hero: the research film in an inset scene, framed by the same
+   gutters as the floating header. The component writes --closed as the page
+   scrolls: 1 while the scene sits in its frame, 0 once it has opened to the
+   page edge. */
+.hero {
+  --header-height: 62px;
+  --gutter: 0.75rem;
+  overflow: clip;
+  padding-top: var(--header-height);
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100svh - var(--header-height));
+  padding: calc(4rem + var(--gutter)) calc(1.25rem + var(--gutter));
+  background: #15040a;
+  color: #fff;
+  text-align: center;
+  clip-path: inset(
+    calc(var(--gutter) * var(--closed, 1)) round calc(1rem * var(--closed, 1))
+  );
+}
+
+.film,
+.video,
+.network,
+.veil {
+  position: absolute;
+  inset: 0;
+}
+
+.film {
+  top: calc(-1 * var(--header-height));
+  background: #15040a;
+  pointer-events: none;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: radial-gradient(circle, black 1px, transparent 1.8px);
+  mask-size: 5px 5px;
+}
+
+/* The line network rides over the film at low opacity, so the two dot
+   systems read as one field rather than two. */
+.network {
+  opacity: 0.45;
+}
+
+/* A quiet reading area over the moving dots. */
+.veil {
+  background: radial-gradient(ellipse at center, #080507ec, #0b050994 42%, transparent 84%);
+}
+
+.copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.headline {
+  display: block;
+  max-width: 44rem;
+  /* Loose enough that the line masks do not clip the descenders. */
+  line-height: 1.16;
+}
+.headline > span:nth-child(2) {
+  color: #a8a8a8;
+}
+
+.lede {
+  max-width: 34rem;
+  margin: 1.75rem 0 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #d4d4d4;
+  text-wrap: balance;
+}
+
+.actions {
+  display: grid;
+  width: min(100%, 15rem);
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.actions button:disabled {
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.note a {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.note {
+  max-width: 32rem;
+  margin: 1.25rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #d4d4d4;
+  text-wrap: balance;
+}
+
+.corner {
+  position: absolute;
+  inset-inline: calc(1rem + var(--gutter));
+  bottom: calc(1rem + var(--gutter));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.about {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-size: 0.875rem;
+  color: #d4d4d4;
+}
+.about:hover {
+  color: #fff;
+}
+.about svg {
+  transition: transform 260ms ease;
+}
+.about:hover svg {
+  transform: translateY(3px);
+}
+
+.pause {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 40%);
+  color: #fff;
+  cursor: pointer;
+}
+.pause:hover {
+  background: rgb(255 255 255 / 15%);
+}
+
+.about:focus-visible,
+.pause:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (min-width: 640px) {
+  .hero {
+    --gutter: 1.5rem;
+    --header-height: 70px;
+  }
+  .lede {
+    font-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about svg {
+    transition: none;
+  }
+}

@@ -98,11 +98,24 @@
         ]
       }
     </script>
-    <!-- Dark before the first paint, independent of saved or system theme. -->
-
+    <script>
+      if (new URLSearchParams(location.search).get('from') === 'mrg' && !location.hash) {
+        document.documentElement.dataset.fromMrg = ''
+        new Image().src = '/media/library.webp'
+        document.addEventListener('DOMContentLoaded', () => {
+          const root = document.getElementById('root')
+          if (!root.hasChildNodes()) root.innerHTML = 'MYSSP could not load. <a href="/">Try again</a>'
+        })
+      }
+    </script>
+    <script type="module" blocking="render" src="/src/main.tsx"></script>
   </head>
   <body>
+    <script>
+      if (!document.documentElement.hasAttribute('data-from-mrg')) {
+        document.querySelector('script[blocking="render"]')?.removeAttribute('blocking')
+      }
+    </script>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

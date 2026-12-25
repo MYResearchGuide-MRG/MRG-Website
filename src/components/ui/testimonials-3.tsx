@@ -1,4 +1,7 @@
-import type { ComponentProps, CSSProperties } from "react"
+import { useRef, type ComponentProps, type CSSProperties } from "react"
+import { motion, useInView, useReducedMotion, type Variants } from "motion/react"
+
+import { easeOutExpo, viewportOnce } from "@/components/motion/variants"
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
@@ -50,6 +53,59 @@ function QuoteIcon({ className, ...props }: ComponentProps<"svg">) {
   )
 }
 
+const RULE_X: Variants = { hidden: { scaleX: 0 }, visible: { scaleX: 1 } }
+const RULE_Y: Variants = { hidden: { scaleY: 0 }, visible: { scaleY: 1 } }
+
+/**
+ * One hairline of the grid the cards sit on. It draws out from its own corner
+ * once its card is in view, so the grid plots itself as the reader arrives.
+ */
+function Rule({
+  axis,
+  className,
+  delay,
+  visible,
+}: {
+  axis: "x" | "y"
+  className: string
+  delay: number
+  visible: boolean
+}) {
+  const reduced = useReducedMotion()
+  if (reduced) {
+    return (
+      <div aria-hidden="true" className={`pointer-events-none ${className}`} />
+    )
+  }
+  return (
+    <motion.div
+      aria-hidden="true"
+      className={`pointer-events-none ${className}`}
+      initial="hidden"
+      animate={visible ? "visible" : "hidden"}
+      variants={axis === "x" ? RULE_X : RULE_Y}
+      style={axis === "x" ? { originX: 0 } : { originY: 0 }}
+      transition={{ duration: 0.9, ease: easeOutExpo, delay }}
+    />
+  )
+}
+
+/** The plus where four hairlines meet. It arrives once they have drawn in. */
+function Cross({ visible, delay }: { visible: boolean; delay: number }) {
+  const reduced = useReducedMotion()
+  return (
+    <motion.span
+      aria-hidden="true"
+      className="pointer-events-none absolute left-0 top-0 z-1 size-0"
+      initial={reduced ? false : { opacity: 0 }}
+      animate={{ opacity: visible || reduced ? 1 : 0 }}
+      transition={{ delay, duration: 0.4 }}
+    >
+      <DecorIcon />
+    </motion.span>
+  )
+}
+
 export function TestimonialsSection({
   testimonials,
 }: {
@@ -74,9 +130,14 @@ function TestimonialCard({
   index: number
 }) {
   const { quote, name, role, company, image, initials } = testimonial
+  const ref = useRef<HTMLElement>(null)
+  const inView = useInView(ref, viewportOnce)
+  // Columns draw in turn, so each row plots itself left to right.
+  const delay = (index % 3) * 0.08
 
   return (
     <figure
+      ref={ref}
       className={cn(
         "group relative m-0 flex min-w-0 flex-col justify-between gap-8 px-6 pb-6 pt-8",
         "sm:translate-y-[calc(3rem*var(--tablet-index))] lg:translate-y-[calc(3rem*var(--desktop-index))]",
@@ -87,11 +148,11 @@ function TestimonialCard({
         "--desktop-index": index % 3,
       } as CSSProperties}
     >
-      <div aria-hidden="true" className="pointer-events-none absolute -inset-y-4 -left-px w-px bg-border" />
-      <div aria-hidden="true" className="pointer-events-none absolute -inset-y-4 -right-px w-px bg-border" />
-      <div aria-hidden="true" className="pointer-events-none absolute -inset-x-4 -top-px h-px bg-border" />
-      <div aria-hidden="true" className="pointer-events-none absolute -inset-x-4 -bottom-px h-px bg-border" />
-      <DecorIcon />
+      <Rule axis="y" visible={inView} delay={delay} className="absolute -inset-y-4 -left-px w-px bg-border" />
+      <Rule axis="y" visible={inView} delay={delay} className="absolute -inset-y-4 -right-px w-px bg-border" />
+      <Rule axis="x" visible={inView} delay={delay} className="absolute -inset-x-4 -top-px h-px bg-border" />
+      <Rule axis="x" visible={inView} delay={delay} className="absolute -inset-x-4 -bottom-px h-px bg-border" />
+      <Cross visible={inView} delay={delay + 0.7} />
 
       <blockquote className="m-0 flex min-w-0 gap-3">
         <QuoteIcon className="size-5 shrink-0 stroke-1 text-muted-foreground" />

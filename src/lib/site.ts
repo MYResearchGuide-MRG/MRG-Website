@@ -6,6 +6,7 @@ export const siteConfig = {
   handbookUrl:
     "https://myresearchguide.notion.site/MYResearchGuide-2ef8941036278000abe7de2f682a4414",
   applicationFormUrl: "https://forms.gle/fkaLs78uJuGnu7Kw7",
+  nextCohortForms: { student: null, mentor: null },
   contactEmail: "myresearchguide.org@gmail.com",
   darkLogoUrl: "/mrg-wordmark.png",
   lightLogoUrl: "/mrg-logo-inverted.png",
