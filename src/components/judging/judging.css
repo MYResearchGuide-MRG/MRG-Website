@@ -620,7 +620,7 @@ fieldset:disabled .judge-guide-levels label { cursor: default; }
   z-index: 20;
   margin-top: 32px;
   padding: 12px 0 max(12px, env(safe-area-inset-bottom));
-  background: linear-gradient(to top, #121212 75%, rgb(18 18 18 / 0));
+  background: linear-gradient(to top, var(--color-background) 75%, transparent);
 }
 .judge-actionbar-inner {
   display: flex;

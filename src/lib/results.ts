@@ -106,6 +106,8 @@ function sceneFromHash(hash: string): string | null {
  * button returns from `#/results` to a section on the home page.
  */
 export type Route =
+  | "students"
+  | "mentors"
   | "results"
   | "resources"
   | "awards"
@@ -120,6 +122,12 @@ export type Route =
   | "feedback-demo"
 
 const judgingRoute = /^#\/judging(?:\/practice)?(?:\/[a-z0-9-]{1,100})?$/
+
+function audienceRoute(hash: string) {
+  if (hash === "#/students") return "students"
+  if (hash === "#/mentors") return "mentors"
+  return null
+}
 
 export function useRoute(): Route {
   const [route, setRoute] = React.useState<Route>(() =>
@@ -142,7 +150,7 @@ export function useRoute(): Route {
             ? "results"
             : window.location.hash === resourcesRouteHash
               ? "resources"
-              : (parseDemoDayRoute(window.location.hash)?.section ?? "home")
+              : (audienceRoute(window.location.hash) ?? parseDemoDayRoute(window.location.hash)?.section ?? "home")
   )
 
   React.useEffect(() => {
@@ -155,7 +163,10 @@ export function useRoute(): Route {
       }
       const scene = sceneFromHash(hash)
       const demoDay = parseDemoDayRoute(hash)
-      if (feedbackDemoEnabled && hash === "#/feedback-demo") {
+      const audience = audienceRoute(hash)
+      if (audience) {
+        setRoute(audience)
+      } else if (feedbackDemoEnabled && hash === "#/feedback-demo") {
         setRoute("feedback-demo")
       } else if (hash === "#/admin") {
         setRoute("admin")

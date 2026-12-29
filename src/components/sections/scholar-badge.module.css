@@ -1,0 +1,84 @@
+.stage {
+  position: relative;
+  width: min(100%, 400px);
+  aspect-ratio: 400 / 508;
+  margin-inline: auto;
+  container-type: inline-size;
+  isolation: isolate;
+  user-select: none;
+  color: white;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0 -15% -5%;
+  background: radial-gradient(ellipse at 50% 58%, #ffffff16, transparent 66%);
+  pointer-events: none;
+}
+
+.front, .back {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px #ffffff40;
+  border-radius: inherit;
+}
+
+.front {
+  background: linear-gradient(130deg, #c1c4c9, #f6f6f7 28%, #b4b9c1 61%, #e5e6e9 83%, #c6c9ce);
+  color: #0c0d10;
+}
+
+.brand {
+  position: absolute;
+  top: 9cqw;
+  left: 4cqw;
+  width: calc(100% - 8cqw);
+}
+
+.wave { position: absolute; inset: 21cqw 0 auto; width: 100%; }
+
+.print {
+  position: absolute;
+  inset: auto 4.2cqw 4.3cqw;
+  display: grid;
+  gap: 1.1cqw;
+  text-align: left;
+  line-height: 1;
+}
+
+.year { font: 500 2.6cqw/1 var(--font-mono); letter-spacing: .04em; }
+.role { font-size: 8.6cqw; font-weight: 500; letter-spacing: -.065em; }
+
+.back {
+  background: linear-gradient(130deg, #333438, #0c0c0e 55%, #212225);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4cqw;
+  padding-top: 6cqw;
+  font: 2.7cqw/1 var(--font-mono);
+}
+.back img { width: 55%; }
+.back svg { width: 57%; height: auto; border-radius: 0.8cqw; }
+
+.hint {
+  position: absolute;
+  inset: 100% 0 auto;
+  text-align: center;
+  color: var(--color-muted-foreground);
+  font-size: 12px;
+}
+.hint > span:first-child { margin: 0 4px; }
+
+@media (pointer: coarse) {
+  .action { font-size: 0; }
+  .action::after { content: "Tap"; font-size: 12px; }
+}
+
+@media (max-width: 767px) {
+  .stage { max-width: 312px; margin-bottom: 24px; }
+  .stage::before { inset-inline: -6%; }
+}

@@ -1,7 +1,7 @@
 .ad-root {
   overflow-x: clip;
   min-height: 100svh;
-  background: #121212;
+  background: var(--color-background);
   color: #ededed;
   font-family: inherit;
   font-size: 14px;

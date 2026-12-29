@@ -1,50 +1,76 @@
+import { useReducedMotion } from "motion/react"
 import { ArrowUpRight, Mail } from "lucide-react"
 
 import {
   DiscordIcon,
   InstagramIcon,
   LinkedinIcon,
+  SpotifyIcon,
   TikTokIcon,
+  YouTubeIcon,
 } from "@/components/layout/social-icons"
 import { MysspLogo } from "@/components/layout/myssp-logo"
 import { homeRouteHash } from "@/lib/results"
-import { contactMailto, demoDayItems, navItems, siteConfig } from "@/lib/site"
+import { audienceLinks, demoDayItems, navItems, siteConfig } from "@/lib/site"
+
+import styles from "./site-footer.module.css"
 
 const socialLinks = [
   {
-    label: "MYResearchGuide on Instagram",
+    label: "Instagram (MRG)",
     href: "https://www.instagram.com/myresearchguide",
+    title: "@myresearchguide",
     icon: InstagramIcon,
   },
   {
-    label: "MYSSP on Instagram",
+    label: "Instagram (MYSSP)",
     href: "https://www.instagram.com/myssp.official",
+    title: "@myssp.official",
     icon: InstagramIcon,
   },
   {
-    label: "MYResearchGuide on TikTok",
-    href: "https://www.tiktok.com/@myresearchguide",
+    label: "Spotify",
+    href: "https://open.spotify.com/show/0343tOxrMhvt2glKUdKVsT",
+    icon: SpotifyIcon,
+  },
+  {
+    label: "YouTube",
+    href: "https://www.youtube.com/@MYResearchGuide_Official",
+    icon: YouTubeIcon,
+  },
+  {
+    label: "TikTok",
+    href: "https://tiktok.com/@myresearchguide",
     icon: TikTokIcon,
   },
   {
-    label: "MYResearchGuide on LinkedIn",
-    href: "https://www.linkedin.com/company/myresearchguide/",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/myresearchguide",
     icon: LinkedinIcon,
   },
   {
-    label: "MYResearchGuide on Discord",
+    label: "Discord",
     href: siteConfig.discordUrl,
     icon: DiscordIcon,
   },
-  { label: "Email MYResearchGuide", href: contactMailto, icon: Mail },
+  {
+    label: "Email",
+    href: `mailto:${siteConfig.contactEmail}`,
+    title: siteConfig.contactEmail,
+    icon: Mail,
+  },
 ]
 
 const linkGroups = [
-  { title: "MYSSP 2026", links: [...navItems, ...demoDayItems] },
+  { title: "MYSSP 2026", links: [...audienceLinks, ...navItems, ...demoDayItems] },
   {
     title: "MYResearchGuide",
     links: [
       { label: "Main website", href: siteConfig.mainSiteUrl },
+      { label: "About", href: `${siteConfig.mainSiteUrl}about` },
+      { label: "The team", href: `${siteConfig.mainSiteUrl}team` },
+      { label: "Researchers", href: `${siteConfig.mainSiteUrl}researchers` },
+      { label: "Partners & Sponsors", href: `${siteConfig.mainSiteUrl}partner-sponsor` },
       { label: "Research Handbook", href: siteConfig.handbookUrl },
       { label: "Code of Conduct", href: siteConfig.codeOfConductUrl },
     ],
@@ -52,7 +78,7 @@ const linkGroups = [
   {
     title: "Get in touch",
     links: [
-      { label: "Contact Us", href: contactMailto },
+      { label: "Contact Us", href: `${siteConfig.mainSiteUrl}contact` },
       { label: "Mailing List", href: siteConfig.mailingListUrl },
       { label: "All our links", href: siteConfig.linktreeUrl },
     ],
@@ -60,69 +86,33 @@ const linkGroups = [
 ]
 
 export function SiteFooter() {
+  const reduced = useReducedMotion()
   return (
-    <footer className="border-t border-border bg-black text-muted-foreground">
-      <div className="content-container pt-11 pb-6 min-[701px]:pt-14 min-[701px]:pb-7 min-[1101px]:pt-16 min-[1101px]:pb-8">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-9 min-[701px]:grid-cols-[1.6fr_1fr_1fr] min-[701px]:gap-x-8 min-[701px]:gap-y-10 min-[1101px]:grid-cols-[minmax(280px,1.8fr)_repeat(3,minmax(0,1fr))] min-[1101px]:gap-14">
-          <div className="col-span-full min-w-0 min-[701px]:col-span-1 min-[701px]:row-span-2 min-[1101px]:row-span-1">
+    <footer id="site-footer" className={styles.footer}>
+      <div className={styles.inner}>
+        <div className={styles.top}>
+          <div className={styles.brand}>
             <a
               href={homeRouteHash}
               aria-label="MYSSP home"
-              className="inline-block max-w-full"
+              className={styles.logoLink}
             >
-              <MysspLogo className="h-auto w-[200px] max-w-full" />
+              <MysspLogo className={styles.logo} />
             </a>
-            <a
-              href={siteConfig.mainSiteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 flex w-fit items-baseline gap-1 text-xs transition-colors hover:text-foreground"
-            >
-              by MYResearchGuide
-              <ArrowUpRight
-                className="size-3 shrink-0 self-center opacity-50"
-                aria-hidden
-              />
-            </a>
-            <p className="mt-5 mb-[18px] max-w-[310px] text-sm leading-[1.75] min-[701px]:max-w-[285px]">
-              Malaysia&rsquo;s #1 science research programme for pre-university
-              students.
+            <p className={styles.copyright}>
+              © {new Date().getFullYear()} MYResearchGuide.
+              <br />
+              All rights reserved.
             </p>
-            <a
-              href={`mailto:${siteConfig.contactEmail}`}
-              className="text-[13px] leading-relaxed [overflow-wrap:anywhere] transition-colors hover:text-foreground"
-            >
-              {siteConfig.contactEmail}
-            </a>
-            <nav
-              aria-label="Social media"
-              className="mt-[18px] -ml-2.5 flex items-center gap-1.5"
-            >
-              {socialLinks.map(({ label, href, icon: Icon }) => {
-                const external = href.startsWith("http")
-                return (
-                  <a
-                    key={label}
-                    href={href}
-                    aria-label={label}
-                    title={label}
-                    target={external ? "_blank" : undefined}
-                    rel={external ? "noopener noreferrer" : undefined}
-                    className="flex size-10 items-center justify-center transition-colors hover:text-foreground"
-                  >
-                    <Icon className="size-[19px]" />
-                  </a>
-                )
-              })}
-            </nav>
           </div>
-
           {linkGroups.map(({ title, links }) => (
-            <nav key={title} aria-label={`Footer ${title}`}>
-              <h2 className="mb-4 text-sm leading-relaxed font-medium text-foreground min-[701px]:mb-[22px]">
-                {title}
-              </h2>
-              <ul className="grid gap-3 min-[701px]:gap-3.5">
+            <nav
+              key={title}
+              aria-label={`Footer ${title}`}
+              className={styles.group}
+            >
+              <h2>{title}</h2>
+              <ul>
                 {links.map(({ label, href }) => {
                   const external = href.startsWith("http")
                   return (
@@ -131,15 +121,9 @@ export function SiteFooter() {
                         href={href}
                         target={external ? "_blank" : undefined}
                         rel={external ? "noopener noreferrer" : undefined}
-                        className="inline-flex items-baseline gap-[5px] text-[13px] leading-relaxed transition-colors hover:text-foreground min-[701px]:text-sm"
                       >
-                        {label}
-                        {external && (
-                          <ArrowUpRight
-                            className="size-3 shrink-0 opacity-50"
-                            aria-hidden
-                          />
-                        )}
+                        <span className="link-wipe">{label}</span>
+                        {external && <ArrowUpRight size={12} aria-hidden />}
                       </a>
                     </li>
                   )
@@ -147,26 +131,39 @@ export function SiteFooter() {
               </ul>
             </nav>
           ))}
+          <nav aria-label="Social media" className={styles.group}>
+            <h2>Socials</h2>
+            <ul>
+              {socialLinks.map(({ label, href, title, icon: Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    title={title}
+                    target={href.startsWith("http") ? "_blank" : undefined}
+                    rel="noopener noreferrer"
+                    className={styles.social}
+                  >
+                    <Icon aria-hidden />
+                    <span className="link-wipe">{label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
-
-        <div className="mt-10 flex flex-col gap-1.5 border-t border-border pt-[22px] text-xs leading-[1.7] min-[701px]:mt-16 min-[701px]:flex-row min-[701px]:flex-wrap min-[701px]:justify-between min-[701px]:gap-x-6 min-[701px]:gap-y-3 min-[701px]:pt-7">
-          <p>&copy; 2026 MYResearchGuide. All rights reserved.</p>
-          <p>By Malaysians, for Malaysians.</p>
-        </div>
-
-        {/* Long wordmark fading into the footer. */}
         <div
-          aria-hidden
-          className="pointer-events-none mt-10 w-full [mask-image:linear-gradient(to_bottom,#000_0%,rgb(0_0_0/0.65)_40%,transparent_100%)] opacity-[0.38] select-none min-[701px]:mt-[60px]"
+          className={styles.wordmark}
+          aria-hidden="true"
+          onPointerMove={(event) => {
+            if (reduced || event.pointerType === "touch") return
+            const { offsetX, offsetY } = event.nativeEvent
+            event.currentTarget.style.setProperty(
+              "--spot",
+              `translate3d(${offsetX}px, ${offsetY}px, 0)`
+            )
+          }}
         >
-          <img
-            src={siteConfig.organiserLogoUrl}
-            alt=""
-            width={960}
-            height={95}
-            draggable={false}
-            className="block h-auto w-full invert dark:invert-0"
-          />
+          <span className={styles.spot} />
         </div>
       </div>
     </footer>

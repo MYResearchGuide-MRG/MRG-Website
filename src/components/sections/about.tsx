@@ -1,141 +1,77 @@
-import * as React from "react"
+import { CalendarDays, ChartNoAxesColumn, UsersRound } from "lucide-react"
+import { Reveal } from "@/components/motion/reveal"
+import { projectsRouteHash } from "@/lib/results"
+import { ScholarBadge } from "./scholar-badge"
 
-import {
-  Reveal,
-  RevealGroup,
-  RevealItem,
-  DrawRule,
-} from "@/components/motion/reveal"
-import { AnimatedIcon } from "@/components/icons"
-import ClockIcon from "@/components/icons/clock-icon"
-import RosetteDiscountCheckIcon from "@/components/icons/rosette-discount-check-icon"
-import UsersGroupIcon from "@/components/icons/users-group-icon"
-
-/**
- * "What is MYSSP?": the first thing after the hero, for a visitor who has
- * never heard of the programme. The answer is the three cards themselves
- * (what it is, who it connects, how long it runs), since that is where the
- * eye lands; a paragraph above them went unread. Then the programme as four
- * steps, so the words the rest of the page uses — research area, project,
- * mentor, Demo Day — are explained before they appear.
- *
- * Laid out as cards on the page grid: three facts in a row and the steps in
- * a wide card beneath, all in MYResearchGuide's black outlined panels.
- *
- * Written to be true of every cohort, so it never needs editing between years.
- */
 const facts = [
   {
-    icon: RosetteDiscountCheckIcon,
-    title: "Malaysia’s 1st STEM Research Mentorship Programme",
-    body: "Completely free and designed to kickstart beginners on their research journey, Malaysia Science Scholar’s Programme (MYSSP) bridges STEM-based curiosity and change for youth based across Malaysia.",
+    icon: CalendarDays,
+    title: "10 weeks",
+    body: "Write a research paper and present your findings on Demo Day.",
   },
   {
-    icon: UsersGroupIcon,
-    title: "Connect With Researchers",
-    body: "Meet and work closely on research questions with research mentors selected from institutions both locally and internationally, including Cambridge, NUS, Warwick, HKUST, and many more.",
+    icon: UsersRound,
+    title: "Teams of up to 3 students",
+    body: "Meet your mentor every two weeks to test ideas and discuss your results.",
   },
   {
-    icon: ClockIcon,
-    title: "8-Week Guidance",
-    body: "Participants collaborate through project-specific communication channels and weekly hands-on meetings with their mentors. Throughout the 8-week timeframe, team progress and feedback are actively monitored through programme-wide progress checks.",
+    icon: ChartNoAxesColumn,
+    title: "No research experience needed",
+    body: (
+      <>
+        Browse the{" "}
+        <a href={projectsRouteHash} className="link-wipe text-foreground">
+          project library
+        </a>{" "}
+        to see which skills you’ll need.
+      </>
+    ),
   },
-] as const
-
-const steps = [
-  {
-    title: "Explore Research Opportunities",
-    body: "Discover six STEM disciplines and explore research projects designed and led by experienced researchers.",
-  },
-  {
-    title: "Join a Research Team",
-    body: "Select and apply for projects that align with your interests and collaborate in a small team of up to three scholars under the guidance of MYSSP’s research mentors.",
-  },
-  {
-    title: "Eight Weeks to Research",
-    body: "Work alongside your mentor to investigate a STEM research question and develop your methodology to produce a live presentation, summary video, and written report.",
-  },
-  {
-    title: "Showcase Your Findings",
-    body: "Present your research, share your discoveries and celebrate your work at the Malaysia Science Scholars' Demo Day.",
-  },
-] as const
+]
 
 export function About() {
   return (
-    <section id="about" className="section-y scroll-mt-24">
-      <div className="content-container">
-        <Reveal>
-          <h2 className="display-lg">What is MYSSP?</h2>
+    <section
+      id="about"
+      className="section-y scroll-mt-24 overflow-x-clip"
+      aria-labelledby="about-title"
+    >
+      <div className="content-container grid items-center gap-y-6 md:grid-cols-[2fr_3fr] md:gap-x-[7%] md:gap-y-9">
+        <Reveal className="md:col-start-2 md:self-end">
+          <h2 className="display-lg" id="about-title">
+            What is the Malaysia Science Scholar’s Programme (MYSSP)?
+          </h2>
+          <p className="mt-4 leading-relaxed text-pretty text-muted-foreground">
+            MYSSP pairs students in Malaysia with researchers from universities
+            around the world to work on a STEM project.
+          </p>
         </Reveal>
-
-        <RevealGroup as="ul" className="mt-10 grid gap-4 md:grid-cols-3">
-          {facts.map((fact) => (
-            <FactCard key={fact.title} {...fact} />
-          ))}
-        </RevealGroup>
-
-        {/* The steps in a wide card under the facts, same surface and gap, so
-            the whole answer reads as one block. */}
-        <Reveal className="panel mt-4 p-6 md:p-8">
-          <h3 className="label-micro text-muted-foreground">How it works</h3>
-          <div className="relative mt-8">
-            {/* The thread joining the four steps, drawn left to right as the
-                section comes into view. Desktop only: stacked, the numbers
-                already read as a sequence. */}
-            <Reveal className="pointer-events-none absolute inset-x-0 top-5 hidden lg:block">
-              <DrawRule className="block h-px w-full bg-border" delay={0.15} />
-            </Reveal>
-
-            <RevealGroup
-              as="ol"
-              className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8"
-            >
-              {steps.map((step, i) => (
-                <RevealItem as="li" key={step.title} className="relative">
-                  <span className="relative flex size-10 items-center justify-center rounded-full bg-foreground font-display text-sm font-semibold text-background ring-8 ring-card">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h4 className="mt-6 font-display text-lg leading-snug">
-                    {step.title}
-                  </h4>
-                  <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
-                    {step.body}
+        <div className="min-w-0 md:col-start-1 md:row-span-2 md:row-start-1">
+          <ScholarBadge />
+        </div>
+        <Reveal className="md:col-start-2 md:self-start">
+          <ul className="grid gap-7">
+            {facts.map(({ icon: Icon, title, body }) => (
+              <li key={title} className="flex gap-4 sm:gap-5">
+                <Icon
+                  size={23}
+                  strokeWidth={1.5}
+                  className="mt-0.5 shrink-0"
+                  aria-hidden
+                />
+                <div>
+                  <h3 className="text-lg leading-snug tracking-tight sm:text-xl">
+                    {title}
+                  </h3>
+                  <p className="mt-1 leading-relaxed text-pretty text-muted-foreground">
+                    {body}
                   </p>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          </div>
+                </div>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
     </section>
-  )
-}
-
-/** One fact card. Its line icon plays its animation while the card is hovered. */
-function FactCard({
-  icon,
-  title,
-  body,
-}: (typeof facts)[number]) {
-  const [hovered, setHovered] = React.useState(false)
-  return (
-    <RevealItem
-      as="li"
-      className="panel flex flex-col p-6 md:p-8"
-      onHoverStart={() => setHovered(true)}
-      onHoverEnd={() => setHovered(false)}
-    >
-      <AnimatedIcon
-        icon={icon}
-        active={hovered}
-        size={32}
-        className="self-start text-foreground"
-      />
-      <h3 className="mt-6 font-display text-xl leading-tight">{title}</h3>
-      <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
-        {body}
-      </p>
-    </RevealItem>
   )
 }

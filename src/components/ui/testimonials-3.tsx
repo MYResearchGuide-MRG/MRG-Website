@@ -1,4 +1,5 @@
 import type { ComponentProps, CSSProperties } from "react"
+import { motion, useReducedMotion } from "motion/react"
 import { cn } from "@/lib/utils"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
@@ -58,7 +59,7 @@ export function TestimonialsSection({
   if (!testimonials.length) return null
 
   return (
-    <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-x-6 gap-y-12 px-4 sm:grid-cols-2 sm:pb-12 lg:grid-cols-3 lg:pb-24">
+    <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 sm:pb-12 lg:grid-cols-3 lg:pb-24">
       {testimonials.map((testimonial, index) => (
         <TestimonialCard key={testimonial.name} index={index} testimonial={testimonial} />
       ))}
@@ -74,13 +75,18 @@ function TestimonialCard({
   index: number
 }) {
   const { quote, name, role, company, image, initials } = testimonial
+  const reduced = useReducedMotion()
 
   return (
-    <figure
+    <motion.figure
+      initial={reduced ? false : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
         "group relative m-0 flex min-w-0 flex-col justify-between gap-8 px-6 pb-6 pt-8",
         "sm:translate-y-[calc(3rem*var(--tablet-index))] lg:translate-y-[calc(3rem*var(--desktop-index))]",
-        "dark:bg-[radial-gradient(50%_80%_at_25%_0%,rgb(255_255_255/0.06),transparent)]",
+        "bg-card dark:bg-[radial-gradient(50%_80%_at_25%_0%,rgb(255_255_255/0.06),transparent)]",
       )}
       style={{
         "--tablet-index": index % 2,
@@ -112,7 +118,7 @@ function TestimonialCard({
           </p>
         </div>
       </figcaption>
-    </figure>
+    </motion.figure>
   )
 }
 

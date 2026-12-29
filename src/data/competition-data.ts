@@ -556,130 +556,51 @@ export const projects: Project[] = [
 
 export const tracks: Array<Track | "All"> = ["All", ...trackOrder]
 
-/** The four chapters the milestones are grouped into on the home page. */
-export type TimelineStage = "Applications" | "Onboarding" | "Research" | "Showcase"
-
-export const timelineStages: TimelineStage[] = [
-  "Applications",
-  "Onboarding",
-  "Research",
-  "Showcase",
-]
-
-export type TimelinePhase = {
-  /** Human-readable date, exactly as the committee published it. */
-  date: string
-  title: string
-  stage: TimelineStage
-  description: string
-  /** ISO bounds, used to derive complete / active / upcoming at render time. */
-  start: string
-  end: string
-}
-
-/**
- * Schedule from the committee update. Dates are open to slight shifts
- * according to programme progress; the finalised version arrives with the
- * participant info pack.
- */
-export const timeline: TimelinePhase[] = [
+// Public milestones only. These dates don't control the application portal.
+export const timeline = [
   {
-    date: "21 August 2026",
-    title: "Applications Open",
-    stage: "Applications",
-    description: "Announced via social media and partnered institutions.",
-    start: "2026-08-21",
-    end: "2026-08-21",
+    start: "2027-01-01",
+    title: "Mentor applications open",
+    icon: "apply",
   },
   {
-    date: "11 September 2026",
-    title: "Application Deadline",
-    stage: "Applications",
-    description:
-      "All student submissions due. Board of Executive Directors shortlist applicants on a rolling basis, so applying early may help to simplify your application procedure.",
-    start: "2026-09-11",
-    end: "2026-09-11",
+    start: "2027-02-20",
+    title: "Mentor applications close",
+    icon: "deadline",
   },
   {
-    date: "12 September 2026",
-    title: "Final Review",
-    stage: "Applications",
-    description:
-      "Lead researchers of projects announce final selection to directors (max 3 per project).",
-    start: "2026-09-12",
-    end: "2026-09-12",
+    start: "2027-03-01",
+    title: "Mentee applications open",
+    icon: "apply",
   },
   {
-    date: "15 September 2026",
-    title: "Selection Announcement",
-    stage: "Onboarding",
-    description:
-      "Students are matched with mentors and research projects, where team leaders are assigned for MYSSP's bi-weekly progress check meetings.",
-    start: "2026-09-15",
-    end: "2026-09-15",
+    start: "2027-04-04",
+    title: "Mentee applications close",
+    icon: "deadline",
   },
   {
-    date: "19 September 2026",
-    title: "Opening Ceremony",
-    stage: "Onboarding",
-    description:
-      "Programme welcome to all participants, key details and relevant information shared with the cohort.",
-    start: "2026-09-19",
-    end: "2026-09-19",
+    start: "2027-04-11",
+    title: "Mentee selection results announced",
+    icon: "mail",
   },
   {
-    date: "20-25 September 2026",
-    title: "Onboarding & Burn-in",
-    stage: "Onboarding",
-    description:
-      "Orientation, introductions, and preparatory tasks assigned by mentor.",
-    start: "2026-09-20",
-    end: "2026-09-25",
+    start: "2027-04-17",
+    title: "Opening ceremony",
+    icon: "flag",
   },
   {
-    date: "25 September - 20 November 2026",
-    title: "Main Research Period",
-    stage: "Research",
-    description: "Core research and project work.",
-    start: "2026-09-25",
-    end: "2026-11-20",
+    start: "2027-04-19",
+    end: "2027-06-27",
+    title: "10 weeks of mentored research",
+    description: "Meet your mentor every two weeks to discuss your progress.",
+    icon: "research",
   },
   {
-    date: "18 October 2026",
-    title: "Mid-Programme Check-in",
-    stage: "Research",
-    description:
-      "Progress updates; optional talks by mentors and partnered organisations.",
-    start: "2026-10-18",
-    end: "2026-10-18",
+    start: "2027-07-10",
+    title: "Demo Day and awards",
+    icon: "award",
   },
-  {
-    date: "20 November 2026",
-    title: "Project Submission Deadline",
-    stage: "Research",
-    description:
-      "All project works must be submitted via the given submission templates by this date, as participants prepare for their showcase presentation on Demo Day.",
-    start: "2026-11-20",
-    end: "2026-11-20",
-  },
-  {
-    date: "20 November 2026",
-    title: "Programme Ends",
-    stage: "Showcase",
-    description:
-      "Official conclusion of MYSSP 2026. All programme activities, mentor engagements, and participant responsibilities conclude.",
-    start: "2026-11-20",
-    end: "2026-11-20",
-  },
-  {
-    date: "28 November 2026",
-    title: "Malaysia Science Scholars' Demo Day",
-    stage: "Showcase",
-    description: "Virtual showcase of all research works.",
-    start: "2026-11-28",
-    end: "2026-11-28",
-  },
-]
+] as const
 
 export const eligibility = {
   requirements: [
@@ -804,7 +725,7 @@ export const faqs = [
   {
     question: "Are there any costs to participate?",
     answer:
-      "No! MYSSP is completely free. All resources, mentorship, and materials are provided at no cost.",
+      "There was no fee for the 2026 cohort. The programme covered mentorship, resources and materials.",
   },
   {
     question: "How is the programme conducted?",
@@ -823,39 +744,27 @@ export const faqs = [
   },
 ]
 
-/**
- * Partners shown on the home page. MYResearchGuide is the organiser, not a
- * partner, so it lives in the section's heading rather than in this list.
- *
- * Logos are shown in colour with no plate behind them, so each file must have
- * a transparent background. UTAR's original is an opaque JPEG; the version
- * used here has the white around its navy box cleared.
- *
- * `cap` is the rendered height for each mark. They cannot
- * share one height: a wide wordmark set to the same height as a stacked mark
- * dwarfs it, so each is sized to look equally weighted rather than to measure
- * equally.
- */
+// Optical widths balance the stacked and horizontal partner marks.
 export const partners = [
   {
     name: "UTAR",
-    logo: "/partners/utar-color.png",
+    logo: "/partners/utar-white.png",
     description: "Universiti Tunku Abdul Rahman",
     url: "https://www.utar.edu.my/",
-    cap: "max-h-14",
+    width: 96,
   },
   {
-    name: "MABECS Global",
-    logo: "/mabecs-logo.png",
+    name: "MABECS",
+    logo: "/partners/mabecs-white.png",
     description: "Research Sponsor",
     url: "https://www.mabecs.com/en-gb",
-    cap: "max-h-14",
+    width: 140,
   },
   {
-    name: "MATLAB",
-    logo: "/matlab-logo.png",
+    name: "MathWorks",
+    logo: "/partners/mathworks-white.png",
     description: "Technology Sponsor",
-    url: "https://www.mathworks.com/products/matlab.html",
-    cap: "max-h-11",
+    url: "https://www.mathworks.com/",
+    width: 158,
   },
 ]

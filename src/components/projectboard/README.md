@@ -101,8 +101,8 @@ data; findings and submission files are not invented.
 
 ## Theme and motion
 
-The component uses Inter and a fixed dark palette matching the main
-MYResearchGuide site: `#121212` for the page and `#000` for content boxes.
+The component uses Geist and the shared MYSSP dark palette. Cards have a
+near-black surface and a thin border against the black page.
 The whole MYSSP site is dark-only. Stored light/system preferences and the old
 keyboard theme shortcut no longer affect it. The shared header has no theme toggle.
 Markdown and KaTeX load only when Markdown content is previewed or rendered.

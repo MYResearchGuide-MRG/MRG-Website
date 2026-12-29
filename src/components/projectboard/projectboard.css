@@ -1,11 +1,11 @@
 .pb-root,
 .pb-modal {
-  --pb-bg: #121212;
-  --pb-surface: #000;
-  --pb-line: #303030;
-  --pb-muted: #a3a3a3;
-  --pb-white: #f5f5f5;
-  --pb-accent: #f5f5f5;
+  --pb-bg: var(--color-background);
+  --pb-surface: var(--color-card);
+  --pb-line: var(--color-border);
+  --pb-muted: var(--color-muted-foreground);
+  --pb-white: var(--color-foreground);
+  --pb-accent: var(--color-primary);
   color: var(--pb-white);
   font-family: var(--font-sans);
   font-size: 14px;
@@ -454,7 +454,7 @@
 }
 .pb-cover {
   position: relative;
-  border-radius: 3px 3px 0 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   color: var(--pb-accent);
   background: var(--pb-surface);
   aspect-ratio: 16 / 9;
@@ -1661,7 +1661,7 @@
 }
 .pb-project-card {
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--radius-lg);
   background: var(--pb-surface);
 }
 .pb-cover {

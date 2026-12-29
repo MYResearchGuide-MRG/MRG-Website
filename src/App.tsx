@@ -5,8 +5,9 @@ import { SiteFooter } from "@/components/layout/site-footer"
 import { DesignSwitch } from "@/components/layout/design-switch"
 import { SignOutDialog } from "@/components/layout/sign-out-dialog"
 import { Hero } from "@/components/sections/hero"
-import { Results } from "@/components/sections/results"
 import { Partners } from "@/components/sections/partners"
+import { ProgrammeGuide } from "@/components/sections/programme-guide"
+import { Results } from "@/components/sections/results"
 import { ProjectsCatalogue } from "@/components/sections/projects"
 import { FeaturedPapers } from "@/components/sections/featured-papers"
 import { About } from "@/components/sections/about"
@@ -95,7 +96,11 @@ function App() {
   const defaultTitle = React.useRef(document.title)
   React.useEffect(() => {
     document.title =
-      route === "admin"
+      route === "students"
+        ? "For Students & Teachers | MYSSP"
+      : route === "mentors"
+        ? "For Mentors | MYSSP"
+      : route === "admin"
         ? `Committee | ${defaultTitle.current}`
         : route === "profile"
           ? `My profile | ${defaultTitle.current}`
@@ -132,7 +137,7 @@ function App() {
     )
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground" data-page={route}>
       <SiteHeader signedIn={signedIn} isAdmin={isAdmin} isJudge={Boolean(judge)} onSignIn={signIn} onSignOut={() => {
         setSignOutError("")
         setSignOutOpen(true)
@@ -174,7 +179,9 @@ function App() {
         </React.Suspense>
       ) : (
         <main>
-          {route === "projects" ? (
+          {route === "students" || route === "mentors" ? (
+            <ProgrammeGuide key={route} audience={route} />
+          ) : route === "projects" ? (
             <ProjectsCatalogue />
           ) : route === "results" ? (
             <Results />

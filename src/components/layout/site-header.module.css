@@ -2,22 +2,26 @@
   /* Radix's modal scroll lock reserves this space on the body. Fixed elements
      need the same offset to keep their width and centre when a dialog opens. */
   right: var(--removed-body-scroll-bar-size, 0px);
+  font-family: var(--font-sans);
 }
 
 .row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+  height: 60px;
+  padding-inline: 17px;
 }
 
 .adminLink {
   composes: dark from "../ui/action-motion.module.css";
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: 34px;
   padding: 0 12px;
-  border: 1px solid #3a3a3a;
-  border-radius: 7px;
+  border: 1px solid var(--color-input);
+  border-radius: var(--radius-lg);
   background: transparent;
   color: #ededed;
   font-size: 13px;
@@ -34,14 +38,46 @@
 }
 
 .shell {
-  transition:
-    max-width 500ms ease-out,
-    margin-top 500ms ease-out,
-    border-color 300ms ease,
-    box-shadow 300ms ease;
+  /* Match the main site's gutter, accounting for the bar padding and border. */
+  --available: calc(100vw - 2 * clamp(20px, 5.7vw, 100px) + 36px);
+  max-width: min(1276px, var(--available));
 }
-@media (prefers-reduced-motion: reduce) {
+.shell[data-floating="true"] {
+  max-width: min(1040px, var(--available));
+  transform: translateY(8px);
+}
+.shell[data-floating="true"] .row { height: 54px; }
+
+@media (prefers-reduced-motion: no-preference) {
   .shell {
-    transition: none;
+    --float-motion: 480ms cubic-bezier(.26, .1, .18, 1);
+    transition:
+      transform var(--float-motion),
+      max-width var(--float-motion),
+      background-color var(--float-motion),
+      border-color var(--float-motion),
+      box-shadow var(--float-motion);
   }
+  .row { transition: height var(--float-motion); }
+}
+
+.panelLink {
+  padding: 14px 16px;
+  border-radius: 6px;
+  color: #bbb;
+  font-size: 15px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.panelLink[aria-current] { color: #fff; background: #ffffff0f; }
+.panelLink:is(:hover, :focus-visible, :active, [aria-expanded="true"]) { color: #fff; }
+.panelLink:focus-visible { outline: 2px solid white; outline-offset: -2px; }
+
+@media (max-width: 639px) {
+  /* The mobile account menu is fixed to the viewport. A transformed
+     ancestor would anchor it to the bar instead. */
+  .shell, .shell[data-floating="true"] { max-width: 100%; }
+  .shell[data-floating="true"] { transform: none; margin-top: 8px; }
+  .shell { transition-property: margin-top, background-color, border-color, box-shadow; }
+  .row { padding-inline: 10px 4px; }
 }

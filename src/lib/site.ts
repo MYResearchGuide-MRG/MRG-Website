@@ -6,6 +6,7 @@ export const siteConfig = {
   handbookUrl:
     "https://myresearchguide.notion.site/MYResearchGuide-2ef8941036278000abe7de2f682a4414",
   applicationFormUrl: "https://forms.gle/fkaLs78uJuGnu7Kw7",
+  mentorApplicationUrl: "https://forms.gle/P4fewDUJhznD5bq2A",
   contactEmail: "myresearchguide.org@gmail.com",
   darkLogoUrl: "/mrg-wordmark.png",
   lightLogoUrl: "/mrg-logo-inverted.png",
@@ -32,13 +33,25 @@ export function isRegistrationOpen(now = new Date()): boolean {
 
 export const contactMailto = `mailto:${siteConfig.contactEmail}?subject=MYSSP%20Question`
 
+export const audienceLinks = [
+  { label: "For Students & Teachers", href: "#/students" },
+  { label: "For Mentors", href: "#/mentors" },
+] as const
+
+export const projectItems = [
+  { label: "Project Library", href: "#/projects/2026", route: "projects" },
+  { label: "Project Archive", href: "#/project-archive", route: "projectboard" },
+] as const
+
+export const resourcesLink = { label: "Resources", href: "#/resources" } as const
+
 export const navItems = [
-  { label: "Projects", href: "#/projects/2026" },
-  { label: "Project Archive", href: "#/project-archive" },
-  { label: "Resources", href: "#/resources" },
+  { label: "Projects", href: projectItems[0].href },
+  projectItems[1],
+  resourcesLink,
 ] as const
 
 export const demoDayItems = [
-  { label: "Judges", href: "#/judges" },
-  { label: "Awards", href: "#/awards" },
+  { label: "Judges", href: "#/judges", route: "judges" },
+  { label: "Awards", href: "#/awards", route: "awards" },
 ] as const

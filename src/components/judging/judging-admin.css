@@ -247,7 +247,7 @@
   gap: 10px 16px;
   margin-bottom: 12px;
   padding: 10px 0;
-  background: #121212;
+  background: var(--color-background);
 }
 .jd-lineup-bar .jd-intro {
   margin-bottom: 0;

@@ -1,0 +1,65 @@
+.mark {
+  --size: clamp(166px, min(22vw, 37svh), 322px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(1.28 * var(--size));
+  aspect-ratio: 1;
+  margin-inline: auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.mark img {
+  position: relative;
+  width: var(--size);
+  pointer-events: none;
+  filter: brightness(.2);
+}
+
+/* Each light centres the 320px silhouette in a 1024px field. */
+.halo {
+  position: absolute;
+  width: calc(3.2 * var(--size));
+  aspect-ratio: 1;
+  pointer-events: none;
+  isolation: isolate;
+  background: black;
+  mask-image: radial-gradient(circle closest-side, black 28%, #0009 48%, transparent 78%);
+}
+
+.halo > span, .halo::after {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  mix-blend-mode: plus-lighter;
+}
+
+.north { background-image: url("../../assets/myssp-light-north.webp"); opacity: .9; }
+.east { background-image: url("../../assets/myssp-light-east.webp"); opacity: .15; }
+.south { background-image: url("../../assets/myssp-light-south.webp"); opacity: .3; }
+.west { background-image: url("../../assets/myssp-light-west.webp"); opacity: .5; }
+
+/* Tint the moving light while preserving white highlights along the rim. */
+.halo::after {
+  content: "";
+  background: conic-gradient(
+    #b957ff, #596eff 16%, #439aff 27%, #52efff 41%,
+    #78ebca 50%, #ffac8e 62%, #ff5483 76%, #fc5fc4 89%, #b957ff
+  );
+  mask-image: radial-gradient(circle closest-side, transparent, black 20%, #0009 47%, transparent 75%);
+  mix-blend-mode: color;
+  opacity: 0;
+}
+
+.mark[aria-pressed="true"] .halo::after { opacity: .57; }
+
+@media (max-width: 767px), (max-width: 960px) and (orientation: portrait) {
+  .mark { --size: clamp(152px, min(53vw, 25svh), 225px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .halo::after { transition: opacity 620ms cubic-bezier(.2,.65,.3,1); }
+}

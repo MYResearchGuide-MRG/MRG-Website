@@ -156,7 +156,7 @@ export function Eligibility() {
                 key={step.step}
                 className="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 border-t border-border py-4"
               >
-                <span className="font-mono text-sm text-[#6b7686] dark:text-[#a3adb8]">
+                <span className="font-mono text-sm text-muted-foreground">
                   {String(step.step).padStart(2, "0")}
                 </span>
                 <div>

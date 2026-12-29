@@ -1,51 +1,63 @@
 @import "tailwindcss";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
 @import "@fontsource-variable/geist";
 
 @custom-variant dark (&:is(.dark *));
 
-/* --------------------------------------------------------------------------
-   Design tokens
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./assets/geist-mono/geist-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 
-   Colours are declared as real oklch() values directly on --color-*, so
-   Tailwind utilities (bg-muted, text-muted-foreground, border) resolve.
-   The previous setup stored bare HSL triples behind `@theme inline`, which
-   emitted invalid CSS and silently broke every semantic colour utility.
-   -------------------------------------------------------------------------- */
-
+/* 21st Vercel theme by Serafim, mapped to MYSSP's Tailwind v4 tokens.
+   https://21st.dev/@serafimcloud/themes/vercel */
 @theme {
-  /* Inter throughout, matching MYResearchGuide. The display token is kept
-     separate from --font-sans so headline weight and tracking can move
-     independently of body copy — see .display-* below. */
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-serif: Georgia, serif;
+  --radius-lg: 0.5rem;
+  --radius-sm: calc(var(--radius-lg) - 4px);
+  --radius-md: calc(var(--radius-lg) - 2px);
+  --radius-xl: calc(var(--radius-lg) + 4px);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 18%);
 
-  /* Light — white dominant */
-  --color-background: oklch(1 0 0);
-  --color-foreground: oklch(0.145 0 0);
-  --color-card: oklch(1 0 0);
-  /* Light slate blue for feature cards: a brighter step of the hero
-     button's #a3adb8. The same in both themes; text on it is always dark. */
-  --color-tint: #dde3e9;
-  --color-card-foreground: oklch(0.145 0 0);
-  --color-popover: oklch(1 0 0);
-  --color-popover-foreground: oklch(0.145 0 0);
-  --color-primary: oklch(0.145 0 0);
-  --color-primary-foreground: oklch(1 0 0);
-  --color-secondary: oklch(0.97 0 0);
-  --color-secondary-foreground: oklch(0.205 0 0);
+  --color-background: oklch(0.99 0 0);
+  --color-foreground: oklch(0 0 0);
+  --color-card: oklch(1.00 0 0);
+  --color-card-foreground: oklch(0 0 0);
+  --color-popover: oklch(0.99 0 0);
+  --color-popover-foreground: oklch(0 0 0);
+  --color-primary: oklch(0 0 0);
+  --color-primary-foreground: oklch(1.00 0 0);
+  --color-secondary: oklch(0.94 0 0);
+  --color-secondary-foreground: oklch(0 0 0);
   --color-muted: oklch(0.97 0 0);
-  /* Raised from 0.52: secondary copy at 14px was legible but effortful. */
   --color-muted-foreground: oklch(0.44 0 0);
-  --color-accent: oklch(0.97 0 0);
-  --color-accent-foreground: oklch(0.205 0 0);
-  --color-destructive: oklch(0.577 0.245 27.325);
-  --color-destructive-foreground: oklch(1 0 0);
-  --color-border: oklch(0.91 0 0);
-  --color-input: oklch(0.91 0 0);
-  --color-ring: oklch(0.145 0 0);
+  --color-accent: oklch(0.94 0 0);
+  --color-accent-foreground: oklch(0 0 0);
+  --color-destructive: oklch(0.63 0.19 23.03);
+  --color-destructive-foreground: oklch(1.00 0 0);
+  --color-border: oklch(0.92 0 0);
+  --color-input: oklch(0.94 0 0);
+  --color-ring: oklch(0 0 0);
+  --color-chart-1: oklch(0.81 0.17 75.35);
+  --color-chart-2: oklch(0.55 0.22 264.53);
+  --color-chart-3: oklch(0.72 0 0);
+  --color-chart-4: oklch(0.92 0 0);
+  --color-chart-5: oklch(0.56 0 0);
+  --color-sidebar: oklch(0.99 0 0);
+  --color-sidebar-foreground: oklch(0 0 0);
+  --color-sidebar-primary: oklch(0 0 0);
+  --color-sidebar-primary-foreground: oklch(1.00 0 0);
+  --color-sidebar-accent: oklch(0.94 0 0);
+  --color-sidebar-accent-foreground: oklch(0 0 0);
+  --color-sidebar-border: oklch(0.94 0 0);
+  --color-sidebar-ring: oklch(0 0 0);
 
+  --color-tint: #dde3e9;
   /* Accent -------------------------------------------------------------
      The page is monochrome by default. Colour is reserved for places where
      it carries meaning rather than decoration:
@@ -83,36 +95,75 @@
   --duration-slow: 620ms;
 }
 
-/* Dark — MYResearchGuide's palette: a soft black page (#121212) with panels
-   in true black, lifted by a #2a2a2a hairline rather than a lighter fill. */
+/* Shared page and canvas background on every MYSSP route. */
 .dark {
-  --color-background: #121212;
-  --color-foreground: oklch(0.985 0 0);
-  --color-card: #000;
-  --color-card-foreground: oklch(0.985 0 0);
-  --color-popover: oklch(0.215 0 0);
-  --color-popover-foreground: oklch(0.985 0 0);
-  --color-primary: oklch(0.985 0 0);
+  --color-background: oklch(0 0 0);
+  --color-foreground: oklch(1.00 0 0);
+  --color-card: oklch(0.14 0 0);
+  --color-card-foreground: oklch(1.00 0 0);
+  --color-popover: oklch(0.18 0 0);
+  --color-popover-foreground: oklch(1.00 0 0);
+  --color-primary: oklch(1.00 0 0);
   --color-primary-foreground: oklch(0 0 0);
-  --color-secondary: oklch(0.235 0 0);
-  --color-secondary-foreground: oklch(0.985 0 0);
-  --color-muted: oklch(0.21 0 0);
-  --color-muted-foreground: oklch(0.73 0 0);
-  --color-accent: oklch(0.235 0 0);
-  --color-accent-foreground: oklch(0.985 0 0);
-  --color-destructive: oklch(0.55 0.2 27.325);
-  --color-destructive-foreground: oklch(0.985 0 0);
-  --color-border: #2a2a2a;
-  --color-input: #2a2a2a;
-  --color-ring: oklch(0.75 0 0);
-  --ink-rgb: 250 250 250;
-  --paper-rgb: 18 18 18;
+  --color-secondary: oklch(0.25 0 0);
+  --color-secondary-foreground: oklch(1.00 0 0);
+  --color-muted: oklch(0.23 0 0);
+  --color-muted-foreground: oklch(0.72 0 0);
+  --color-accent: oklch(0.32 0 0);
+  --color-accent-foreground: oklch(1.00 0 0);
+  --color-destructive: oklch(0.69 0.20 23.91);
+  --color-destructive-foreground: oklch(0 0 0);
+  --color-border: oklch(0.26 0 0);
+  --color-input: oklch(0.32 0 0);
+  --color-ring: oklch(0.72 0 0);
+  --color-chart-1: oklch(0.81 0.17 75.35);
+  --color-chart-2: oklch(0.58 0.21 260.84);
+  --color-chart-3: oklch(0.56 0 0);
+  --color-chart-4: oklch(0.44 0 0);
+  --color-chart-5: oklch(0.92 0 0);
+  --color-sidebar: oklch(0.18 0 0);
+  --color-sidebar-foreground: oklch(1.00 0 0);
+  --color-sidebar-primary: oklch(1.00 0 0);
+  --color-sidebar-primary-foreground: oklch(0 0 0);
+  --color-sidebar-accent: oklch(0.32 0 0);
+  --color-sidebar-accent-foreground: oklch(1.00 0 0);
+  --color-sidebar-border: oklch(0.32 0 0);
+  --color-sidebar-ring: oklch(0.72 0 0);
+  --ink-rgb: 255 255 255;
+  --paper-rgb: 0 0 0;
 
   /* Lifted on black so the metals stay legible without going neon. */
   --color-gold: oklch(0.8 0.11 86);
   --color-silver: oklch(0.79 0.016 250);
   --color-bronze: oklch(0.72 0.09 55);
   --color-accent-warm: oklch(0.78 0.105 80);
+}
+
+:is([data-page="home"], [data-page="students"], [data-page="mentors"]) {
+  --text-h2: clamp(25px, 2.22vw, 36px);
+}
+
+/* Keep the homepage body and footer inside the floating header. */
+[data-page="home"] {
+  --page-content-width: 992px;
+}
+
+[data-page] {
+  --page-pad: clamp(28px, 5.7vw, 100px);
+}
+
+[data-page="home"] main > section {
+  margin-bottom: clamp(32px, 4.5vw, 64px);
+}
+
+:is([data-page="home"], [data-page="students"], [data-page="mentors"]) .content-container {
+  padding-inline: var(--page-pad);
+  max-width: calc(var(--page-content-width, 1240px) + 2 * var(--page-pad));
+}
+
+[data-page="home"] .display-lg {
+  font-weight: 400;
+  letter-spacing: -.032em;
 }
 
 @layer base {
@@ -179,7 +230,7 @@
   }
 }
 
-/* Homepage content sits inside the floating header's 75rem footprint. */
+/* Default content width for sections outside the landing page. */
 @utility content-container {
   width: 100%;
   max-width: 75rem;
@@ -189,9 +240,6 @@
 
 @layer components {
   /* Display type -------------------------------------------------------- */
-
-  /* MYResearchGuide's headline voice: Inter at a medium 500 with tight
-     tracking, rather than a heavy weight. */
 
   .font-display {
     font-family: var(--font-display);
@@ -229,15 +277,13 @@
      ("All you need to know about / MYSSP."). */
   .heading-muted {
     display: block;
-    color: #999;
+    color: var(--color-muted-foreground);
   }
 
-  /* The black, hairline-outlined container MYResearchGuide sets its
-     sections in. */
   .panel {
     background-color: var(--color-card);
     border: 1px solid var(--color-border);
-    border-radius: 8px;
+    border-radius: var(--radius-lg);
   }
 
   /* The large inset frame shared by the hero and the closing banner. */
@@ -426,12 +472,6 @@
     );
   }
 
-  /* The left-to-right veil above assumes copy in the left column. The hero's
-     figure-less backdrops centre their copy instead, so the field has to open
-     out from the middle rather than from one edge. */
-  /* Vertical rhythm shared by every home-page section, so the gap between
-     any two sections is the same: 104px on desktop and 64px on phones, as on
-     MYResearchGuide. */
   .section-y {
     padding-block: 2rem;
   }
@@ -441,6 +481,7 @@
     }
   }
 
+  /* Centred copy needs the backdrop to open out from the middle. */
   .backdrop-veil-center {
     -webkit-mask-image: radial-gradient(
       ellipse 58% 62% at 50% 48%,

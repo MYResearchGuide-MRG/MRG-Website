@@ -5,12 +5,12 @@
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.65fr);
   align-items: start;
   gap: 52px;
-  font-family: "Geist Variable", var(--font-sans);
+  font-family: var(--font-sans);
   color: #eee;
 }
 
 .intro { min-width: 0; padding-top: 2px; }
-.intro h2 { max-width: 320px; margin: 0; font: inherit; font-size: clamp(28px, 3vw, 38px); font-weight: 500; line-height: 1.18; letter-spacing: -0.045em; text-wrap: balance; }
+.intro h2 { max-width: 320px; margin: 0; font: inherit; font-size: var(--text-h2); font-weight: 400; line-height: 1.18; letter-spacing: -0.032em; text-wrap: balance; }
 .contact { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; color: #ccc; font-size: 12px; line-height: 1.6; text-decoration: none; }
 .contactLabel { position: relative; }
 .contactLabel::after { content: ""; position: absolute; inset: auto 0 -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 320ms cubic-bezier(.22,.72,.25,1); }
@@ -19,9 +19,9 @@
 .contact:hover .contactLabel::after, .contact:focus-visible .contactLabel::after { transform: scaleX(1); }
 .contact:hover svg, .contact:focus-visible svg { transform: translate(2px, -2px); }
 
-.list { min-width: 0; border: 1px solid #303030; border-radius: 5px; background: #000; }
+.list { min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-card); }
 .item { min-width: 0; }
-.item + .item { border-top: 1px solid #292929; }
+.item + .item { border-top: 1px solid var(--color-border); }
 .itemHeading { margin: 0; font: inherit; }
 .trigger {
   display: flex;
@@ -44,11 +44,11 @@
   cursor: pointer;
   transition: color 160ms ease;
 }
-.trigger:hover, .trigger[data-state="open"] { color: #f5f5f5; }
+.trigger:hover, .trigger[data-state="open"] { color: var(--color-foreground); }
 .trigger:focus-visible { position: relative; z-index: 1; outline: 2px solid #ddd; outline-offset: -4px; border-radius: 4px; }
 
 /* The plus sign, drawn in dashes; its upright stroke folds away when open. */
-.toggle { position: relative; flex-shrink: 0; width: 17px; height: 17px; color: #999; }
+.toggle { position: relative; flex-shrink: 0; width: 17px; height: 17px; color: var(--color-muted-foreground); }
 .horizontal, .vertical { position: absolute; left: 0; top: 7px; width: 17px; height: 3px; background: repeating-linear-gradient(to right, currentColor 0 3px, transparent 3px 7px); }
 .vertical { transform: rotate(90deg); transition: transform 220ms ease, opacity 180ms ease; }
 .trigger[data-state="open"] .vertical { transform: rotate(0); opacity: 0; }
@@ -58,7 +58,7 @@
 .content[data-state="open"] { animation: faq-open 260ms cubic-bezier(0.22, 1, 0.36, 1); }
 .content[data-state="closed"] { animation: faq-close 220ms cubic-bezier(0.4, 0, 0.2, 1); }
 .answer { padding: 0 66px 25px 26px; }
-.answer p { margin: 0; max-width: 64ch; color: #999; font-size: 14px; line-height: 1.8; }
+.answer p { margin: 0; max-width: 64ch; color: var(--color-muted-foreground); font-size: 14px; line-height: 1.8; }
 .content[data-state="open"] .answer { animation: faq-answer-in 220ms ease-out; }
 
 @keyframes faq-open { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
@@ -72,7 +72,7 @@
 
 @media (max-width: 599px) {
   .inner { gap: 18px; }
-  .intro h2 { max-width: 290px; font-size: 28px; }
+  .intro h2 { max-width: 290px; }
   .trigger { min-height: 70px; gap: 18px; padding: 20px; font-size: 15px; line-height: 1.6; }
   .answer { padding: 0 20px 24px; }
   .answer p { font-size: 13px; line-height: 1.8; }
