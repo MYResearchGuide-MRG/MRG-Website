@@ -1,6 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/project-cover.mjs": { "regions": ["sin1"] }
+    "api/project-cover.mjs": {
+      "regions": [
+        "sin1"
+      ]
+    }
+  },
+  "build": {
+    "env": {
+      "VITE_SUPABASE_URL": "https://szyafrbnzfxbephkwubg.supabase.co",
+      "VITE_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_A87R3LGHuj0uleLGj4bUNQ_BbNh6tbN"
+    }
+  },
+  "env": {
+    "VITE_SUPABASE_URL": "https://szyafrbnzfxbephkwubg.supabase.co",
+    "VITE_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_A87R3LGHuj0uleLGj4bUNQ_BbNh6tbN"
   }
 }
