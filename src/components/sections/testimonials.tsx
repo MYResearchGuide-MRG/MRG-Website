@@ -1,6 +1,9 @@
-import { useRef } from "react"
-import { useInView } from "motion/react"
 import { TestimonialsSection } from "@/components/ui/testimonials-3"
+
+// Keep the public thumbnails separate from the JS bundle so browsers can cache them.
+const portraits = import.meta.glob<string>("../../assets/testimonials/*.webp", {
+  eager: true, query: "?url&no-inline", import: "default",
+})
 
 // Selected 2026 Cohort 01 feedback, lightly edited for length and clarity.
 // Response numbers below refer to the original form. Keep the private export
@@ -87,15 +90,15 @@ const testimonials = [
     quote:
       "Everything was so well organised, and the committee was always ready to help. They provided the right resources and made the process truly beginner-friendly. I would recommend joining to everyone!",
   },
-]
+].map(({ portrait, ...testimonial }) => ({
+  ...testimonial,
+  company: "MYSSP Cohort 01",
+  image: portraits[`../../assets/testimonials/${portrait}.webp`],
+}))
 
 export function Testimonials() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const nearViewport = useInView(sectionRef, { once: true, margin: "200px 0px" })
-
   return (
     <section
-      ref={sectionRef}
       id="testimonials"
       aria-labelledby="testimonials-heading"
       className="section-y scroll-mt-28"
@@ -104,13 +107,7 @@ export function Testimonials() {
         <h2 id="testimonials-heading" className="display-lg mb-12 text-left sm:mb-16">
           Participant testimonials
         </h2>
-        <TestimonialsSection
-          testimonials={testimonials.map(({ portrait, ...testimonial }) => ({
-            ...testimonial,
-            company: "MYSSP Cohort 01",
-            image: nearViewport ? `/api/testimonial-portrait?id=${portrait}` : undefined,
-          }))}
-        />
+        <TestimonialsSection testimonials={testimonials} />
       </div>
     </section>
   )
