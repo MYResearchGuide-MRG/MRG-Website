@@ -41,10 +41,7 @@ export function CountdownPill({ className }: { className?: string }) {
       )}
     >
       <a href={resultsRouteHash}>
-        <Trophy
-          aria-hidden
-          className="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-12"
-        />
+        <Trophy aria-hidden />
         View the finalists
       </a>
     </Button>

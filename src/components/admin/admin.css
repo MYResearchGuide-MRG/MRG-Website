@@ -186,14 +186,12 @@
   text-decoration: none;
   transition:
     background 0.2s,
-    border-color 0.2s,
-    transform 0.2s;
+    border-color 0.2s;
   white-space: nowrap;
 }
 .ad-button:not(:disabled):hover {
   background: #222;
   border-color: #777;
-  transform: translateY(-1px);
 }
 .ad-primary {
   background: #eee;

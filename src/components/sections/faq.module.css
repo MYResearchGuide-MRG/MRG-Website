@@ -14,10 +14,9 @@
 .contact { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; color: #ccc; font-size: 12px; line-height: 1.6; text-decoration: none; }
 .contactLabel { position: relative; }
 .contactLabel::after { content: ""; position: absolute; inset: auto 0 -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 320ms cubic-bezier(.22,.72,.25,1); }
-.contact svg { flex-shrink: 0; transition: transform 320ms cubic-bezier(.22,.72,.25,1); }
+.contact svg { flex-shrink: 0; }
 .contact:hover, .contact:focus-visible { color: #fff; }
 .contact:hover .contactLabel::after, .contact:focus-visible .contactLabel::after { transform: scaleX(1); }
-.contact:hover svg, .contact:focus-visible svg { transform: translate(2px, -2px); }
 
 .list { min-width: 0; border: 1px solid #303030; border-radius: 5px; background: #000; }
 .item { min-width: 0; }
@@ -79,6 +78,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .trigger, .vertical, .contactLabel::after, .contact svg { transition: none; }
+  .trigger, .vertical, .contactLabel::after { transition: none; }
   .content[data-state], .content[data-state] .answer { animation: none; }
 }

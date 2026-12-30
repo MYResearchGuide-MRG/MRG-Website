@@ -725,7 +725,7 @@ function LineupRow({
         </span>
         <ChevronRight
           size={16}
-          className="hidden text-muted-foreground/60 transition-transform group-hover:translate-x-0.5 group-hover:text-foreground sm:block"
+          className="hidden text-muted-foreground/60 transition-colors group-hover:text-foreground sm:block"
           aria-hidden
         />
       </a>

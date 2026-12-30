@@ -155,7 +155,7 @@ export default function ProfilePage({ isAdmin, onSignIn, onSignOut, onEditStateC
         <div className="flex justify-between gap-4 text-xs text-zinc-500"><span>{assignedBoard.code} · MYSSP {assignedBoard.year}</span><span>{visibility[assignedBoard.id] ? "Public" : "Hidden"}</span></div>
         <h3 className="mt-5 text-xl font-medium leading-snug">{backend.summaries[assignedBoard.id]?.title || assignedBoard.title}</h3>
         <p className="mt-3 text-sm text-zinc-400">{assignedBoard.track}</p>
-        <span className="mt-8 flex items-center gap-2 text-sm font-medium">Open project page <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden /></span>
+        <span className="mt-8 flex items-center gap-2 text-sm font-medium">Open project page <ArrowUpRight size={16} aria-hidden /></span>
       </a> : <p className="rounded-lg border border-white/10 bg-black p-6 text-sm text-zinc-400">No project is assigned to this account yet.</p>}
     </section> : <section className="max-w-xl pt-10">
       <h2 className="text-2xl font-medium tracking-tight">Account settings</h2>

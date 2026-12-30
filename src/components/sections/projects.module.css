@@ -60,12 +60,6 @@
   font-size: 14px;
   white-space: nowrap;
 }
-.browse svg {
-  transition: transform 180ms ease;
-}
-.browse:hover svg {
-  transform: translate(2px, -2px);
-}
 .years {
   display: flex;
   border-bottom: 1px solid var(--line);
@@ -350,13 +344,10 @@
   color: #777;
   flex-shrink: 0;
   margin-top: 5px;
-  transition:
-    color 180ms ease,
-    transform 180ms ease;
+  transition: color 180ms ease;
 }
 .project:hover .projectTitle svg {
   color: white;
-  transform: translate(2px, -2px);
 }
 .mentor {
   display: flex;

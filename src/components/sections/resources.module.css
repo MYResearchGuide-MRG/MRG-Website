@@ -61,9 +61,7 @@
   border: 1px solid #303030;
   border-radius: 6px;
   text-decoration: none;
-  transition:
-    border-color 220ms ease,
-    transform 220ms ease;
+  transition: border-color 220ms ease;
 }
 
 .cardTop,
@@ -91,9 +89,7 @@
 
 .arrow {
   flex-shrink: 0;
-  transition:
-    transform 220ms ease,
-    color 220ms ease;
+  transition: color 220ms ease;
 }
 
 .card:focus-visible {
@@ -104,11 +100,9 @@
 @media (hover: hover) {
   .card:hover {
     border-color: #858585;
-    transform: translateY(-2px);
   }
 
   .card:hover .arrow {
-    transform: translate(2px, -2px);
     color: #fff;
   }
 }

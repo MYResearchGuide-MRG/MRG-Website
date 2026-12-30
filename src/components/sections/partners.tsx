@@ -1,5 +1,3 @@
-import { motion, useReducedMotion } from "motion/react"
-
 import { RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { partners } from "@/data/competition-data"
 import { siteConfig } from "@/lib/site"
@@ -16,8 +14,6 @@ import { siteConfig } from "@/lib/site"
  * logo, so there is no flash of the wrong one before the theme resolves.
  */
 export function Partners() {
-  const reduced = useReducedMotion()
-
   return (
     <section className="section-y">
       <RevealGroup className="flex flex-col items-center gap-8">
@@ -48,14 +44,12 @@ export function Partners() {
 
         <RevealItem className="content-container flex flex-wrap justify-center gap-x-6 gap-y-8">
           {partners.map((partner) => (
-            <motion.a
+            <a
               key={partner.name}
               href={partner.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-20 w-52 items-center justify-center rounded-lg bg-white px-6"
-              whileHover={reduced ? undefined : { y: -3 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="flex h-20 w-52 items-center justify-center rounded-lg bg-white px-6 transition-colors hover:bg-neutral-100"
             >
               <span
                 title={partner.description}
@@ -68,7 +62,7 @@ export function Partners() {
                   className={`w-auto max-h-full max-w-full object-contain ${partner.cap}`}
                 />
               </span>
-            </motion.a>
+            </a>
           ))}
         </RevealItem>
       </RevealGroup>

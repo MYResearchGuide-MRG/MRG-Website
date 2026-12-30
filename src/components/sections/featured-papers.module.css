@@ -33,8 +33,6 @@
   .archive[data-visible="true"] span {
     animation: archiveUnderline 800ms var(--ease-out-quart);
   }
-  .archive svg { transition: transform var(--duration-base) var(--ease-out-quart); }
-  .archive:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
 }
 
 @keyframes archiveUnderline {

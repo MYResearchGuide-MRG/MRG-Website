@@ -444,13 +444,10 @@
   border-radius: 7px;
   overflow: visible;
   background: var(--pb-surface);
-  transition:
-    border-color 200ms ease,
-    transform 200ms ease;
+  transition: border-color 200ms ease;
 }
 .pb-project-card:hover {
   border-color: var(--pb-muted);
-  transform: translateY(-3px);
 }
 .pb-cover {
   position: relative;
@@ -1620,19 +1617,7 @@
     background 260ms ease,
     border-color 260ms ease,
     color 260ms ease,
-    opacity 260ms ease,
-    transform 260ms var(--ease-out-quart);
-}
-.pb-button svg,
-.pb-text-button svg {
-  transition: transform 260ms var(--ease-out-quart);
-}
-.pb-button:hover svg:last-child,
-.pb-text-button:hover svg:last-child {
-  transform: translate(2px, -2px);
-}
-.pb-button:active {
-  transform: translateY(1px);
+    opacity 260ms ease;
 }
 .pb-module-bar > div {
   gap: 12px;
@@ -2553,12 +2538,9 @@
 .pb-link-arrow {
   flex-shrink: 0;
   color: #888;
-  transition:
-    transform 180ms ease,
-    color 180ms ease;
+  transition: color 180ms ease;
 }
 .pb-supporting-link:hover .pb-link-arrow {
-  transform: translate(2px, -2px);
   color: #fff;
 }
 .pb-link-edit-list {
@@ -2692,12 +2674,7 @@
     transition: none !important;
     animation: none !important;
   }
-  .pb-project-card:hover,
-  .pb-project-card:is(:hover, :focus-visible) .pb-art,
-  .pb-button:active,
-  .pb-button:hover svg:last-child,
-  .pb-supporting-link:hover .pb-link-arrow,
-  .pb-text-button:hover svg:last-child {
+  .pb-project-card:is(:hover, :focus-visible) .pb-art {
     transform: none;
   }
   .pb-root *::after {
