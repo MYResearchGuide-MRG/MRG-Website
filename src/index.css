@@ -335,18 +335,13 @@
     border-color: var(--color-border);
   }
 
-  /* Link with an underline that wipes in from the left. */
-  .link-wipe {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    background-size: 0 1px;
-    transition: background-size var(--duration-base) var(--ease-out-quart);
+  .link-dim {
+    text-decoration: none;
+    transition: opacity 200ms ease;
   }
 
-  .link-wipe:hover,
-  .link-wipe:focus-visible {
-    background-size: 100% 1px;
+  .link-dim:is(:hover, :active) {
+    opacity: .78;
   }
 
   /* Hero backdrop ------------------------------------------------------- */

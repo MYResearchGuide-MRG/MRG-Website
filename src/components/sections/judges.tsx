@@ -36,7 +36,7 @@ function JudgeCard({ judge, special }: { judge: Judge; special?: boolean }) {
       </div>
       <p className={styles.bio}>{judge.bio}</p>
       <a
-        className={styles.profile}
+        className={`${styles.profile} link-dim`}
         href={judge.profile.href}
         target="_blank"
         rel="noopener noreferrer"

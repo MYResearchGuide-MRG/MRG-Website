@@ -75,7 +75,7 @@ export function Hero() {
               href={siteConfig.mainSiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-wipe text-white"
+              className="link-dim text-white"
             >
               MYResearchGuide
             </a>

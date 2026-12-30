@@ -710,7 +710,7 @@ function LineupRow({
             )}
           </span>
           <span className="block font-display text-lg leading-snug">
-            <span className="link-wipe">{content?.title || board.title}</span>
+            <span className="link-dim">{content?.title || board.title}</span>
           </span>
           <span className="mt-1 block text-sm text-muted-foreground">
             {team.map((person) => person.name).join(", ") ||

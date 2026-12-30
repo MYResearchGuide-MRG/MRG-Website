@@ -76,7 +76,7 @@ export function SiteFooter() {
               href={siteConfig.mainSiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 flex w-fit items-baseline gap-1 text-xs transition-colors hover:text-foreground"
+              className="mt-2 flex w-fit items-baseline gap-1 text-xs link-dim"
             >
               by MYResearchGuide
               <ArrowUpRight
@@ -90,7 +90,7 @@ export function SiteFooter() {
             </p>
             <a
               href={`mailto:${siteConfig.contactEmail}`}
-              className="text-[13px] leading-relaxed [overflow-wrap:anywhere] transition-colors hover:text-foreground"
+              className="text-[13px] leading-relaxed [overflow-wrap:anywhere] link-dim"
             >
               {siteConfig.contactEmail}
             </a>
@@ -108,7 +108,7 @@ export function SiteFooter() {
                     title={label}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noopener noreferrer" : undefined}
-                    className="flex size-10 items-center justify-center transition-colors hover:text-foreground"
+                    className="flex size-10 items-center justify-center link-dim"
                   >
                     <Icon className="size-[19px]" />
                   </a>
@@ -131,7 +131,7 @@ export function SiteFooter() {
                         href={href}
                         target={external ? "_blank" : undefined}
                         rel={external ? "noopener noreferrer" : undefined}
-                        className="inline-flex items-baseline gap-[5px] text-[13px] leading-relaxed transition-colors hover:text-foreground min-[701px]:text-sm"
+                        className="inline-flex items-baseline gap-[5px] text-[13px] leading-relaxed link-dim min-[701px]:text-sm"
                       >
                         {label}
                         {external && (

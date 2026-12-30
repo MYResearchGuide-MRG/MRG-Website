@@ -210,7 +210,7 @@ function CatalogueContent({
             <p>Explore the research projects and mentors in MYSSP.</p>
           </div>
           {preview && (
-            <a href={projectsRouteHash} className={styles.browse}>
+            <a href={projectsRouteHash} className={`${styles.browse} link-dim`}>
               All {projects.length} projects{" "}
               <ArrowUpRight size={17} aria-hidden />
             </a>

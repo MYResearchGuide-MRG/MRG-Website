@@ -249,10 +249,10 @@
   text-decoration: underline;
   text-decoration-color: rgb(255 255 255 / 40%);
   text-underline-offset: 3px;
-  transition: text-decoration-color 160ms ease;
+  transition: opacity 200ms ease;
 }
 .judge-notes-link:hover {
-  text-decoration-color: currentColor;
+  opacity: .78;
 }
 .judge-notes-link svg {
   align-self: center;
@@ -1015,11 +1015,11 @@ fieldset[aria-invalid="true"] .judge-score-circle {
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   cursor: pointer;
-  transition: text-decoration-color 160ms ease;
+  transition: opacity 200ms ease;
 }
 .judge-complete-hint:hover,
 .judge-complete-hint:focus-visible {
-  text-decoration-color: currentColor;
+  opacity: .78;
 }
 @media (max-width: 639px) {
   .judge-complete-text {
@@ -1077,10 +1077,10 @@ fieldset[aria-invalid="true"] .judge-score-circle {
   text-decoration: underline;
   text-decoration-color: rgb(255 255 255 / 0.35);
   text-underline-offset: 3px;
-  transition: text-decoration-color 150ms ease;
+  transition: opacity 200ms ease;
 }
 .judge-practice-link a:hover {
-  text-decoration-color: currentColor;
+  opacity: .78;
 }
 .judge-practice-link a:focus-visible {
   border-radius: 2px;
@@ -1094,10 +1094,10 @@ fieldset[aria-invalid="true"] .judge-score-circle {
   text-decoration: underline;
   text-decoration-color: rgb(255 255 255 / 0.4);
   text-underline-offset: 3px;
-  transition: text-decoration-color 150ms ease;
+  transition: opacity 200ms ease;
 }
 .judge-inline-link:hover {
-  text-decoration-color: currentColor;
+  opacity: .78;
 }
 .judge-inline-link:focus-visible {
   border-radius: 2px;

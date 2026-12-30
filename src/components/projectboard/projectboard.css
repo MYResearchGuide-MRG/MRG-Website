@@ -1286,16 +1286,10 @@
   padding: 4px 0;
   color: #d4d4d4;
   font-size: 12px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: transparent;
-  transition:
-    color 180ms,
-    text-decoration-color 180ms;
+  transition: opacity 200ms ease;
 }
 .pb-auth-switch:hover {
-  color: #fff;
-  text-decoration-color: #888;
+  opacity: .78;
 }
 .pb-auth-demo-note {
   padding: 16px 24px;
@@ -2382,12 +2376,10 @@
   min-height: 40px;
   padding-inline: 4px;
 }
+.pb-material-open,
+.pb-embed-note a { transition: opacity 200ms ease; }
 .pb-material-open:hover,
-.pb-embed-note a:hover {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
+.pb-embed-note a:hover { opacity: .78; }
 .pb-media-frame {
   width: 100%;
   aspect-ratio: 16 / 9;

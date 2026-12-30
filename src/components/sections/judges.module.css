@@ -46,9 +46,6 @@
   text-decoration: none;
 }
 .profileIcon { width: 16px; height: 16px; }
-.profile span { position: relative; }
-.profile span::after { content: ""; position: absolute; inset: auto 0 -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 200ms ease; }
-.profile:hover span::after, .profile:focus-visible span::after { transform: scaleX(1); }
 .profile:focus-visible { outline: 2px solid #ddd; outline-offset: 5px; border-radius: 2px; }
 @media (max-width: 1000px) {
   .card { padding: 26px; }
@@ -66,7 +63,4 @@
   .details h3 { font-size: 19px; }
   .bio { margin-block: 22px 16px; }
   .group + .group { margin-top: 44px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .profile span::after { transition: none; }
 }
