@@ -17,7 +17,7 @@ export function Hero() {
             Scholar’s Programme<span className="sr-only"> (MYSSP)</span>
           </h1>
           <p className={styles.description}>
-            Malaysia’s first 10-week STEM research programme by{" "}
+            Malaysia’s flagship STEM research programme by{" "}
             <a
               href={siteConfig.mainSiteUrl}
               className="link-wipe"
