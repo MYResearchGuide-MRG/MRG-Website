@@ -62,7 +62,7 @@ const socialLinks = [
 ]
 
 const linkGroups = [
-  { title: "MYSSP 2026", links: [...audienceLinks, ...navItems, ...demoDayItems] },
+  { title: "MYSSP", links: [...audienceLinks, ...navItems, ...demoDayItems] },
   {
     title: "MYResearchGuide",
     links: [
@@ -122,7 +122,7 @@ export function SiteFooter() {
                         target={external ? "_blank" : undefined}
                         rel={external ? "noopener noreferrer" : undefined}
                       >
-                        <span className="link-wipe">{label}</span>
+                        <span>{label}</span>
                         {external && <ArrowUpRight size={12} aria-hidden />}
                       </a>
                     </li>
@@ -144,7 +144,7 @@ export function SiteFooter() {
                     className={styles.social}
                   >
                     <Icon aria-hidden />
-                    <span className="link-wipe">{label}</span>
+                    <span>{label}</span>
                   </a>
                 </li>
               ))}

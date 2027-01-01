@@ -30,6 +30,11 @@ export function TimelineSection() {
     offset: ["start 65%", "end 65%"],
   })
   const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Kuala_Lumpur" })
+  const current = timeline.find(event => {
+    if ("openUntil" in event) return today >= event.start && today < event.openUntil
+    return today >= event.start && today <= ("end" in event ? event.end : event.start)
+  })
+  const next = current ? undefined : timeline.find(event => event.start > today)
 
   return (
     <section id="timeline" className="section-y" aria-labelledby="timeline-heading">
@@ -48,13 +53,16 @@ export function TimelineSection() {
           <ol ref={listRef}>
             {timeline.map(event => {
               const Icon = icons[event.icon]
-              const end = "end" in event ? event.end : event.start
-              const active = today >= event.start && today <= end
+              const active = event === current
+              const status = active
+                ? "openUntil" in event ? "Open now" : "end" in event ? "In progress" : "Today"
+                : event === next ? "Up next" : null
               return (
                 <li
                   key={event.start}
                   id={`milestone-${event.start}`}
                   aria-current={active ? "date" : undefined}
+                  data-next={event === next || undefined}
                   tabIndex={-1}
                 >
                   <motion.span
@@ -76,7 +84,7 @@ export function TimelineSection() {
                     <div className={styles.date}>
                       <DateLabel date={event.start} />
                       {"end" in event && <> – <DateLabel date={event.end} /></>}
-                      {active && <span>{event.start === end ? "Today" : "In progress"}</span>}
+                      {status && <span>{status}</span>}
                     </div>
                     <h3>{event.title}</h3>
                     {"description" in event && <p>{event.description}</p>}

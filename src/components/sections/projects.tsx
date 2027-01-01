@@ -20,7 +20,6 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { Collapsible } from "radix-ui"
 import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog"
-import { type Project } from "@/data/competition-data"
 import { projectsRouteHash } from "@/lib/results"
 import { ProjectBrief } from "./project-brief"
 import { ProjectAdvisor } from "./project-advisor"
@@ -99,12 +98,14 @@ function ProjectCatalogue({ preview = false }: { preview?: boolean }) {
     () => window.location.hash
   )
   const year = Number(hash.match(/^#\/projects\/(\d{4})/)?.[1] || 2026)
+  const linkedProject = preview ? null : new URLSearchParams(hash.split("?")[1]).get("project")
   const years = [...new Set(allProjects.map((p) => p.year))].sort(
     (a, b) => b - a
   )
   return (
     <CatalogueContent
-      key={`${preview}-${year}`}
+      key={`${preview}-${year}-${linkedProject ?? ""}`}
+      linkedProject={linkedProject}
       preview={preview}
       year={year}
       years={years}
@@ -119,11 +120,13 @@ function subscribeHash(fn: () => void) {
 
 function CatalogueContent({
   preview,
+  linkedProject,
   year,
   years,
   projects,
 }: {
   preview: boolean
+  linkedProject: string | null
   year: number
   years: number[]
   projects: CatalogueProject[]
@@ -140,8 +143,10 @@ function CatalogueContent({
   const [availability, setAvailability] = React.useState("")
   const [fieldsOpen, setFieldsOpen] = React.useState(true)
   const [advancedOpen, setAdvancedOpen] = React.useState(false)
-  const [selected, setSelected] = React.useState<Project | null>(null)
-  const [briefOpen, setBriefOpen] = React.useState(false)
+  // Resolve against the current public catalogue as published projects load.
+  const [selectedId, setSelectedId] = React.useState(linkedProject)
+  const selected = projects.find(project => project.id === selectedId)
+  const [briefOpen, setBriefOpen] = React.useState(Boolean(linkedProject))
   const opener = React.useRef<HTMLButtonElement | null>(null)
   const briefContent = React.useRef<HTMLDivElement | null>(null)
   const reducedMotion = useReducedMotion()
@@ -189,7 +194,7 @@ function CatalogueContent({
   function moveBrief(direction: number) {
     const next = visible[selectedIndex + direction]
     if (!next) return
-    setSelected(next)
+    setSelectedId(next.id)
     briefContent.current?.scrollTo({ top: 0, behavior: "instant" })
   }
 
@@ -210,7 +215,7 @@ function CatalogueContent({
             <p>Explore the research projects and mentors in MYSSP.</p>
           </div>
           {preview && (
-            <a href={projectsRouteHash} className={styles.browse}>
+            <a href={projectsRouteHash} className={`${styles.browse} link-dim`}>
               All {projects.length} projects{" "}
               <ArrowUpRight size={17} aria-hidden />
             </a>
@@ -237,7 +242,7 @@ function CatalogueContent({
             iconFor={(track) => fieldIcons[track] ?? Grid2X2}
             onOpen={(project, card) => {
               opener.current = card
-              setSelected(project)
+              setSelectedId(project.id)
               setBriefOpen(true)
             }}
           />
@@ -484,7 +489,7 @@ function CatalogueContent({
                       aria-label={`Read ${codes.get(project.id)}: ${project.title}`}
                       onClick={(event) => {
                         opener.current = event.currentTarget
-                        setSelected(project)
+                        setSelectedId(project.id)
                         setBriefOpen(true)
                       }}
                     >
@@ -543,7 +548,12 @@ function CatalogueContent({
           </div>
         )}
       </div>
-      <Dialog open={briefOpen} onOpenChange={setBriefOpen}>
+      <Dialog open={briefOpen && !!selected} onOpenChange={open => {
+        setBriefOpen(open)
+        if (!open && linkedProject) {
+          window.history.replaceState(window.history.state, "", `#/projects/${year}`)
+        }
+      }}>
         <DialogContent
           ref={briefContent}
           aria-describedby={undefined}
@@ -560,6 +570,9 @@ function CatalogueContent({
           }}
         >
           <div className={styles.briefToolbar}>
+            <span className={styles.briefCode}>
+              <span className="max-[360px]:hidden">MYSSP </span>{year} <span aria-hidden>/</span> {selected?.code}
+            </span>
             <div className={styles.briefNavigation}>
               <span aria-live="polite">
                 {selectedIndex + 1} / {visible.length}

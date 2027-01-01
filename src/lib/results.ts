@@ -124,8 +124,8 @@ export type Route =
 const judgingRoute = /^#\/judging(?:\/practice)?(?:\/[a-z0-9-]{1,100})?$/
 
 function audienceRoute(hash: string) {
-  if (hash === "#/students") return "students"
-  if (hash === "#/mentors") return "mentors"
+  if (/^#\/students(?:\/[a-z-]+)?$/.test(hash)) return "students"
+  if (/^#\/mentors(?:\/[a-z-]+)?$/.test(hash)) return "mentors"
   return null
 }
 
@@ -166,6 +166,8 @@ export function useRoute(): Route {
       const audience = audienceRoute(hash)
       if (audience) {
         setRoute(audience)
+        // A guide section already on the page is a native fragment target.
+        if (document.getElementById(hash.slice(1))) return
       } else if (feedbackDemoEnabled && hash === "#/feedback-demo") {
         setRoute("feedback-demo")
       } else if (hash === "#/admin") {
@@ -209,6 +211,7 @@ export function useRoute(): Route {
   React.useEffect(() => {
     const hash = window.location.hash
     const anchor = route === "results" ? sceneFromHash(hash)
+      : route === "students" || route === "mentors" ? hash.slice(1)
       : route === "home" && /^#[a-z][\w-]*$/i.test(hash) ? hash.slice(1) : null
     if (anchor) document.getElementById(anchor)?.scrollIntoView()
   }, [route])

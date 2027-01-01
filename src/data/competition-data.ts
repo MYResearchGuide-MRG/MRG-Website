@@ -21,8 +21,7 @@ export type Project = {
   mentorBio: string
   /** Headshot submitted with the project, cropped 4:5. */
   photo: string
-  /** Personal site or profile, where the mentor gave one. The submission form
-      does not ask for LinkedIn or Scholar, so most have none. */
+  /** Public academic, personal or professional profile. */
   mentorUrl?: string
   /** Which mentor lane the project sits in. The committee tracks this split. */
   institution: "UTAR" | "External"
@@ -89,6 +88,7 @@ export const projects: Project[] = [
   {
     id: "object-detector-occlusion",
     photo: "/mentors/leong-kuan-yew.jpg",
+    mentorUrl: "https://www.linkedin.com/in/dr-kuan-yew-leong-ph-d-756161122/",
     track: "AI & Computer Sciences",
     type: "Computer Vision / Machine Learning",
     title:
@@ -171,6 +171,7 @@ export const projects: Project[] = [
   {
     id: "self-evolving-agents-physics",
     photo: "/mentors/fan-xiaoyan.jpg",
+    mentorUrl: "https://www.linkedin.com/in/xiaoyan-fan-38a1a11b4/",
     track: "AI & Computer Sciences",
     type: "AI Agents & Benchmarking",
     title:
@@ -213,6 +214,7 @@ export const projects: Project[] = [
   {
     id: "financial-document-tampering",
     photo: "/mentors/lim-jia-yu.jpg",
+    mentorUrl: "https://www.jiayulim.com/",
     track: "AI & Computer Sciences",
     type: "Computer Vision",
     title:
@@ -255,6 +257,7 @@ export const projects: Project[] = [
   {
     id: "llm-inference-nondeterminism",
     photo: "/mentors/alizishaan-khatri.jpg",
+    mentorUrl: "https://www.linkedin.com/in/alizishaan-khatri-32a20637/",
     track: "AI & Computer Sciences",
     type: "AI Safety & Model Internals",
     title: "Investigating non-determinism in LLM inference",
@@ -291,6 +294,7 @@ export const projects: Project[] = [
   {
     id: "cancer-immunotherapy",
     photo: "/mentors/yee-peng-phoon.jpg",
+    mentorUrl: "https://www.researchgate.net/profile/Yee-Peng-Phoon",
     track: "Biology",
     type: "Cancer Immunology",
     title: "How does immunotherapy help the body fight cancer?",
@@ -335,11 +339,12 @@ export const projects: Project[] = [
   {
     id: "tp53-sequences-transcripts",
     photo: "/mentors/jaiyogesh-patel.jpg",
+    mentorUrl: "https://www.linkedin.com/in/jaiyogeshpatel/",
     track: "Biology",
     type: "Bioinformatics & Cancer Genomics",
     title: "Correlating TP53 Sequences to Transcripts in Cancers",
     mentor: "Jaiyogesh Ramesh Patel",
-    affiliation: "PhD candidate and researcher",
+    affiliation: "Universiti Malaya",
     mentorBio:
       "Jai is a PhD candidate and researcher, and also a postgraduate and alumni leader as well as a mentor. His interests are mainly in cancer research and virology, following his journey through undergraduate, master's and doctorate studies looking at the role of p53 isoforms in childhood leukaemia. He would like to instil a love for research and non-classroom learning in the younger generation, because research is like a never-ending jigsaw puzzle.",
     institution: "External",
@@ -367,6 +372,7 @@ export const projects: Project[] = [
   {
     id: "microalgae-harvesting",
     photo: "/mentors/toh-pey-yi.jpg",
+    mentorUrl: "https://www2.utar.edu.my/cv/index.jsp?cv=tohpy&reqPageId=aboutMe",
     track: "Chemistry",
     type: "Chemical Engineering",
     title: "Harvesting of microalgae via flocculation and sedimentation method",
@@ -397,6 +403,7 @@ export const projects: Project[] = [
   {
     id: "space-of-trees",
     photo: "/mentors/siao-chi-mok.jpg",
+    mentorUrl: "https://sites.google.com/view/siaochimok/home",
     track: "Mathematics",
     type: "Pure Mathematics",
     title: "The shape of the space of trees",
@@ -433,6 +440,7 @@ export const projects: Project[] = [
   {
     id: "youth-wellbeing-digital-resilience",
     photo: "/mentors/elpidia-juli.jpg",
+    mentorUrl: "https://www.linkedin.com/in/elpidiajuli93/",
     track: "Interdisciplinary & Social Sciences",
     type: "Quantitative Social Research",
     title:
@@ -472,6 +480,7 @@ export const projects: Project[] = [
   {
     id: "active-suspension-nonlinearities",
     photo: "/mentors/mathias-foo.jpg",
+    mentorUrl: "https://profiles.warwick.ac.uk/u1473578-mathias-foo",
     track: "Interdisciplinary & Social Sciences",
     type: "Control Engineering",
     title: "Identifying the Nonlinearities in an Active Suspension System",
@@ -510,6 +519,7 @@ export const projects: Project[] = [
   {
     id: "cosmic-ray-muon-imaging",
     photo: "/mentors/kim-siang-khaw.jpg",
+    mentorUrl: "https://tdli.sjtu.edu.cn/en/people/41248/kim-siang-khaw",
     track: "Physics",
     type: "Physics, Engineering, Computer Science",
     title:
@@ -557,24 +567,31 @@ export const projects: Project[] = [
 export const tracks: Array<Track | "All"> = ["All", ...trackOrder]
 
 // Public milestones only. These dates don't control the application portal.
+export const applicationWindows = {
+  mentor: { start: "2027-01-01", end: "2027-02-20" },
+  mentee: { start: "2027-03-01", end: "2027-04-04" },
+} as const
+
 export const timeline = [
   {
-    start: "2027-01-01",
+    start: applicationWindows.mentor.start,
+    openUntil: applicationWindows.mentor.end,
     title: "Mentor applications open",
     icon: "apply",
   },
   {
-    start: "2027-02-20",
+    start: applicationWindows.mentor.end,
     title: "Mentor applications close",
     icon: "deadline",
   },
   {
-    start: "2027-03-01",
+    start: applicationWindows.mentee.start,
+    openUntil: applicationWindows.mentee.end,
     title: "Mentee applications open",
     icon: "apply",
   },
   {
-    start: "2027-04-04",
+    start: applicationWindows.mentee.end,
     title: "Mentee applications close",
     icon: "deadline",
   },
@@ -597,6 +614,7 @@ export const timeline = [
   },
   {
     start: "2027-07-10",
+    end: "2027-07-11",
     title: "Demo Day and awards",
     icon: "award",
   },
@@ -607,29 +625,29 @@ export const eligibility = {
     {
       title: "Age Requirement",
       description:
-        "14–20 years old as of 1 January 2026. Participants under 18 need parent or guardian consent.",
+        "21 or younger as of January 2027. Participants under 18 need parent or guardian consent.",
       icon: "calendar",
     },
     {
       title: "Education Level",
-      description: "Currently enrolled in secondary school or pre-university.",
+      description: "Currently in secondary school, pre-university or undergraduate study.",
       icon: "graduation",
     },
     {
       title: "Location & Access",
       description:
-        "All projects, online and campus-based, are open only to students based in Malaysia. Reliable internet access is needed for virtual meetings.",
+        "You must be based in Malaysia. For campus projects, you’ll need to live close enough to attend in person.",
       icon: "map",
     },
     {
       title: "Team Size",
       description:
-        "Up to 3 students are placed on each project; some mentors take fewer.",
+        "Apply on your own or in a team of up to three students.",
       icon: "users",
     },
     {
       title: "Time Commitment",
-      description: "Commitment varies by project; each brief lists its own.",
+      description: "Allow time for 10 weeks of research and both days of Demo Day in Kuala Lumpur on 10 and 11 July.",
       icon: "clock",
     },
     {
@@ -646,19 +664,19 @@ export const applicationSteps = [
     step: 1,
     title: "Review Projects",
     description:
-      "Browse the research projects and pick up to 3 preferences based on your interests and skills.",
+      "Check the skills, time and location each project requires. The 2027 listings will be available by 28 February.",
   },
   {
     step: 2,
     title: "Complete Application",
     description:
-      "Submit personal information, academic background, project preferences, and statement of interest (500 words).",
+      "From 1 March to 4 April, submit your details, project choices, reasons for applying and supporting documents through the portal.",
   },
   {
     step: 3,
     title: "Decision Announcements",
     description:
-      "Decisions will be sent via email after the application period closes.",
+      "You’ll hear back by 11 April. Accept your place, complete onboarding and join the programme Discord.",
   },
 ]
 
@@ -701,6 +719,8 @@ export const mentors: Mentor[] = (() => {
   return [...byName.values()]
 })()
 
+export const participationFee = "RM300"
+
 export const faqs = [
   {
     question: "Do I need previous research experience?",
@@ -715,17 +735,17 @@ export const faqs = [
   {
     question: "How are teams formed?",
     answer:
-      "You apply as an individual. A maximum of three students are placed on each project, and some mentors have asked for fewer, so check the project brief. Team leaders are assigned at the announcement stage for bi-weekly progress checks.",
+      "Apply on your own or with a team. Each project has room for up to three students. Check the listing for your project’s team size.",
   },
   {
     question: "What if I can't commit to the full research period?",
     answer:
-      "The research period runs from 20 September to 12 November 2026, and completing it is required to finish the programme. Plan accordingly before applying.",
+      "You’ll need to commit to the full research period from 19 April to 27 June 2027 and attend Demo Day in Kuala Lumpur on 10 and 11 July.",
   },
   {
     question: "Are there any costs to participate?",
     answer:
-      "There was no fee for the 2026 cohort. The programme covered mentorship, resources and materials.",
+      `The 2027 participation fee is ${participationFee} per student to help cover Demo Day. If you need support, you can request a waiver after acceptance with proof of financial need.`,
   },
   {
     question: "How is the programme conducted?",

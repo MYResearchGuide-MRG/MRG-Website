@@ -12,11 +12,11 @@ export function Partners() {
             href={siteConfig.mainSiteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-wipe text-foreground"
+            className="link-dim text-foreground"
           >
             MYResearchGuide
           </a>{" "}
-          flagship programme, backed with
+          flagship programme, supported by
         </p>
       </Reveal>
       <RevealGroup className="content-container flex items-center justify-around gap-5 sm:gap-10">

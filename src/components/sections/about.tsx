@@ -20,8 +20,8 @@ const facts = [
     body: (
       <>
         Browse the{" "}
-        <a href={projectsRouteHash} className="link-wipe text-foreground">
-          project library
+        <a href={projectsRouteHash} className="link-dim text-foreground">
+          2026 project library
         </a>{" "}
         to see which skills you’ll need.
       </>
@@ -43,7 +43,8 @@ export function About() {
           </h2>
           <p className="mt-4 leading-relaxed text-pretty text-muted-foreground">
             MYSSP pairs students in Malaysia with researchers from universities
-            around the world to work on a STEM project.
+            around the world to work on a STEM project. Most teams work online.
+            Some projects include campus or lab visits.
           </p>
         </Reveal>
         <div className="min-w-0 md:col-start-1 md:row-span-2 md:row-start-1">
@@ -70,6 +71,9 @@ export function About() {
               </li>
             ))}
           </ul>
+          <a className="link-dim mt-6 inline-flex items-center gap-2" href="#eligibility">
+            Check your eligibility <span aria-hidden>↓</span>
+          </a>
         </Reveal>
       </div>
     </section>

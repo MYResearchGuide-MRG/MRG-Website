@@ -710,7 +710,7 @@ function LineupRow({
             )}
           </span>
           <span className="block font-display text-lg leading-snug">
-            <span className="link-wipe">{content?.title || board.title}</span>
+            <span className="link-dim">{content?.title || board.title}</span>
           </span>
           <span className="mt-1 block text-sm text-muted-foreground">
             {team.map((person) => person.name).join(", ") ||
@@ -725,7 +725,7 @@ function LineupRow({
         </span>
         <ChevronRight
           size={16}
-          className="hidden text-muted-foreground/60 transition-transform group-hover:translate-x-0.5 group-hover:text-foreground sm:block"
+          className="hidden text-muted-foreground/60 transition-colors group-hover:text-foreground sm:block"
           aria-hidden
         />
       </a>

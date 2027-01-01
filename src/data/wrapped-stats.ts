@@ -76,6 +76,9 @@ export const wrappedAge: AgeBin[] = [
   { age: 20, count: 5 },
 ]
 
+export const peakAgeBin = wrappedAge.reduce((a, b) => a.count > b.count ? a : b)
+export const applicantAgeRange = `${wrappedAge[0].age}–${wrappedAge[wrappedAge.length - 1].age}`
+
 export type RankedStat = { label: string; count: number }
 
 /** Education levels, normalised from ~90 raw wordings, descending. */

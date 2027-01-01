@@ -2,9 +2,8 @@
 .base {
   position: relative;
   isolation: isolate;
-  translate: 0 0;
   /* Override the older per-section transition lists, including utility classes. */
-  transition: background-color 260ms ease, border-color 260ms ease, color 260ms ease, box-shadow 260ms ease, translate 260ms cubic-bezier(.2,.7,.2,1), scale 160ms ease !important;
+  transition: background-color 260ms ease, border-color 260ms ease, color 260ms ease, box-shadow 260ms ease !important;
 }
 .base::after {
   content: "";
@@ -84,9 +83,6 @@
 .primaryButton svg { flex-shrink: 0; }
 .primaryButton:hover { color: var(--color-primary-foreground); background: #e4e4e4; }
 
-.base > :global(.lucide-arrow-up-right), .base > :global(.lucide-arrow-right) {
-  transition: translate 260ms cubic-bezier(.2,.7,.2,1) !important;
-}
 .base:focus-visible:not(:disabled):not([aria-disabled="true"]) {
   background-color: var(--action-hover-bg) !important;
   border-color: var(--action-hover-border) !important;
@@ -99,19 +95,14 @@
     background-color: var(--action-hover-bg) !important;
     border-color: var(--action-hover-border) !important;
     color: var(--action-hover-color) !important;
-    translate: 0 -2px;
     box-shadow: 0 6px 16px rgb(0 0 0 / 20%);
   }
   .base:hover:not(:disabled):not([aria-disabled="true"])::after { opacity: 1; background-position: 0% 50%; }
-  .base:hover:not(:disabled):not([aria-disabled="true"]) > :global(.lucide-arrow-up-right) { translate: 2px -2px; }
-  .base:hover:not(:disabled):not([aria-disabled="true"]) > :global(.lucide-arrow-right) { translate: 3px 0; }
 }
-.base:active:not(:disabled):not([aria-disabled="true"]) { translate: 0 0; scale: .985; box-shadow: none; }
+.base:active:not(:disabled):not([aria-disabled="true"]) { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
-  .base, .base::after, .base > :global(.lucide-arrow-up-right), .base > :global(.lucide-arrow-right) {
+  .base, .base::after {
     transition: none !important;
-    translate: none !important;
-    scale: none !important;
   }
   .base::after { display: none; }
 }

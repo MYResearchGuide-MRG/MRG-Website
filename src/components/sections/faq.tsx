@@ -22,8 +22,8 @@ export function Faq() {
         <div className={styles.inner}>
           <Reveal className={styles.intro}>
             <h2 id="faq-heading">Frequently asked questions</h2>
-            <a href={contactMailto} className={styles.contact}>
-              <span className={styles.contactLabel}>
+            <a href={contactMailto} className={`${styles.contact} link-dim`}>
+              <span>
                 Still have a question? Get in touch
               </span>
               <ArrowUpRight size={15} aria-hidden />

@@ -29,9 +29,10 @@
   color: var(--color-muted-foreground);
   text-decoration: none;
 }
-.footer a:is(:hover, :focus-visible) { color: #fff; }
+.footer a:focus-visible { color: #fff; }
 .footer a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-.group a:is(:hover, :focus-visible) span { background-size: 100% 1px; }
+.group a { transition: opacity 200ms ease; }
+.group a:hover { opacity: .78; }
 
 .group h2 {
   margin: 0 0 18px;

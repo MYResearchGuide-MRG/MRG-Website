@@ -60,12 +60,6 @@
   font-size: 14px;
   white-space: nowrap;
 }
-.browse svg {
-  transition: transform 180ms ease;
-}
-.browse:hover svg {
-  transform: translate(2px, -2px);
-}
 .years {
   display: flex;
   border-bottom: 1px solid var(--line);
@@ -350,13 +344,10 @@
   color: #777;
   flex-shrink: 0;
   margin-top: 5px;
-  transition:
-    color 180ms ease,
-    transform 180ms ease;
+  transition: color 180ms ease;
 }
 .project:hover .projectTitle svg {
   color: white;
-  transform: translate(2px, -2px);
 }
 .mentor {
   display: flex;
@@ -683,72 +674,70 @@
   outline: 2px solid #ddd;
   outline-offset: 3px;
 }
-/* Black throughout, with the site's panel corners and border. */
 .briefDialog {
+  --inset: clamp(30px, 4.5vw, 60px);
   display: block;
-  max-width: 860px;
+  max-width: 1080px;
   max-height: 90svh;
   background: var(--color-card);
-  border-radius: var(--radius-lg);
-  border-color: var(--color-border);
+  border-radius: var(--radius-xl);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #444 transparent;
 }
-/* No bar: the counter, arrows and close float at the top right, over the
-   brief, and stay there as it scrolls. */
 .briefToolbar {
   position: sticky;
   top: 0;
   z-index: 2;
   display: flex;
-  justify-content: flex-end;
-  height: 0;
-  padding-inline: 20px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 22px 12px var(--inset);
   color: #bcbcbc;
-  font-size: 12px;
+  font-size: 13px;
+  background: var(--color-card);
+}
+.briefCode {
+  font-family: var(--font-mono);
+}
+.briefCode [aria-hidden] {
+  margin-inline: 6px;
+  color: #626262;
 }
 .briefNavigation {
   display: flex;
   gap: 6px;
   align-items: center;
-  height: max-content;
-  margin-top: 20px;
-  padding: 4px;
-  border-radius: var(--radius-lg);
-  background: var(--color-card);
 }
 .briefNavigation > span {
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   margin-right: 10px;
 }
 .briefNavigation button {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--color-input);
-  border-radius: 4px;
-  transition:
-    background 180ms ease,
-    border-color 180ms ease;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
 }
 .briefNavigation button:hover:not(:disabled) {
   background: #292929;
-  border-color: #777;
+  color: white;
 }
 .briefNavigation button:disabled {
-  opacity: 0.3;
+  opacity: .3;
   cursor: not-allowed;
 }
 .briefNavigation .briefClose {
   margin-left: 8px;
   border-color: transparent;
+  background: #202020;
+  color: white;
 }
 .briefBody {
-  padding: 32px 36px 40px;
-  animation: briefSwitch 280ms ease-out both;
-}
-/* The brief's top line of labels stops short of the floating controls. */
-.briefBody > div > :first-child {
-  padding-right: 200px;
+  animation: fadeIn 200ms ease-out both;
 }
 .animatedDialog[data-state="open"] {
   animation: dialogIn 420ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -833,16 +822,6 @@
     transform: translateY(10px) scale(0.99);
   }
 }
-@keyframes briefSwitch {
-  from {
-    opacity: 0;
-    transform: translateX(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -915,24 +894,26 @@
     max-width: 300px;
     margin-top: 18px;
   }
+  .briefDialog {
+    --inset: 20px;
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 24px);
+  }
   .briefToolbar {
-    padding-inline: 10px;
-  }
-  .briefNavigation {
-    margin-top: 10px;
-  }
-  /* Too narrow to share the top line, so the brief starts below them. */
-  .briefBody {
-    padding: 68px 20px 32px;
-  }
-  .briefBody > div > :first-child {
-    padding-right: 0;
+    padding: 10px 10px 10px var(--inset);
+    font-size: 12px;
   }
   .briefNavigation {
     gap: 4px;
   }
   .briefNavigation > span {
     margin-right: 4px;
+  }
+  .briefNavigation .briefClose {
+    margin-left: 0;
+  }
+  .briefCode [aria-hidden] {
+    margin-inline: 0;
   }
   .aiDialog {
     padding: 24px;

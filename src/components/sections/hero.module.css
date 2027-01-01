@@ -1,15 +1,40 @@
 .hero {
+  position: relative;
+  --scroll-inset: max(20px, 4svh, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 88px 0 30px;
+  padding: 88px 0 calc(64px + var(--scroll-inset));
   text-align: center;
   color: var(--color-foreground);
   overflow: clip;
-  mask-image: linear-gradient(transparent 60px, black 115px, black 88%, transparent);
+  mask-image: linear-gradient(transparent 60px, black 115px, black calc(100% - var(--scroll-inset)), transparent);
+}
+
+.scrollDown {
+  position: absolute;
+  bottom: var(--scroll-inset);
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 48px;
+  color: white;
+}
+
+.scrollDown path {
+  --rest: .6;
+  opacity: var(--rest);
+}
+
+.scrollDown path:first-child {
+  --rest: .35;
+}
+
+.scrollDown:is(:hover, :focus-visible) svg {
+  filter: drop-shadow(0 0 5px #ffffff80);
 }
 
 .intro {
@@ -50,7 +75,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px clamp(16px, 1.6vw, 24px);
+  gap: 14px clamp(14px, 1.6vw, 24px);
   margin-top: 24px;
 }
 
@@ -73,7 +98,7 @@
 
 @media (max-width: 767px), (max-width: 960px) and (orientation: portrait) {
   .hero {
-    padding: 68px 0 20px;
+    padding-top: 68px;
     mask-image: linear-gradient(transparent 60px, black 105px);
   }
   .intro {
@@ -96,6 +121,18 @@
     animation: arrive 700ms cubic-bezier(.22,.7,.25,1) backwards;
   }
   .identity { animation-delay: 100ms; }
+
+  .scrollDown:not(:hover, :focus-visible) path {
+    animation: illuminate 2.8s ease-in-out .8s infinite;
+  }
+  .scrollDown:not(:hover, :focus-visible) path:last-child {
+    animation-delay: 1.12s;
+  }
+}
+
+@keyframes illuminate {
+  44% { opacity: var(--rest); }
+  20% { opacity: 1; }
 }
 
 @keyframes arrive {

@@ -1,0 +1,51 @@
+.gallery {
+  display: grid;
+  margin-top: clamp(28px, 4vw, 40px);
+  grid-auto-rows: 1fr;
+  gap: 16px;
+  mask-image: linear-gradient(to right, transparent, black 12% 88%, transparent);
+}
+
+.row {
+  container-type: inline-size;
+  display: grid;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+/* Leave a full slot offscreen for the shorter, four-card row to wrap. */
+.slot {
+  grid-area: 1 / 1;
+  transform: translateX(calc(var(--position) * 100%));
+  width: clamp(33.34cqw, 350px, 94cqw);
+  padding-inline: 8px;
+  cursor: grab;
+  outline-offset: -5px;
+}
+
+.slot:active { cursor: grabbing; }
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  height: 100%;
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-card);
+  transition: background-color .2s, border-color .2s;
+}
+
+.slot:is(:hover, :focus-visible) .card {
+  background: #111;
+  border-color: #444;
+}
+
+@media (max-width: 640px) {
+  .gallery {
+    margin-inline: -14px;
+    mask-image: linear-gradient(to right, transparent, black 6% 94%, transparent);
+  }
+}

@@ -302,8 +302,7 @@ export function ProjectWheel({
 }
 
 /**
- * A small hairline arrow for stepping the wheel. On hover the head nudges
- * forward. The left arrow is the right one mirrored.
+ * The left arrow is the right one mirrored.
  */
 function WheelArrow({ direction }: { direction: "left" | "right" }) {
   return (
@@ -319,7 +318,7 @@ function WheelArrow({ direction }: { direction: "left" | "right" }) {
       strokeLinejoin="round"
     >
       <path d="M 1 5 H 26" />
-      <path className={styles.head} d="M 22 1.5 L 26 5 L 22 8.5" />
+      <path d="M 22 1.5 L 26 5 L 22 8.5" />
     </svg>
   )
 }

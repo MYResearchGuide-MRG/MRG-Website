@@ -13,9 +13,7 @@ import {
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal"
 import { SlantLink } from "@/components/ui/slant-link"
 import { SectionHeading } from "./section-heading"
-import { applicationSteps, eligibility } from "@/data/competition-data"
-import { usePhase } from "@/lib/phase"
-import { siteConfig } from "@/lib/site"
+import { applicationSteps, eligibility, participationFee } from "@/data/competition-data"
 import { cn } from "@/lib/utils"
 import { EligibilityStack } from "./eligibility-stack"
 
@@ -46,14 +44,8 @@ const CYCLE_MS = 3200
  * On wide screens the left column also holds an isometric stack of the
  * criteria (see eligibility-stack). It steps through them on its own, and
  * hovering a requirement row brings that one forward.
- *
- * The lede and the action follow the programme phase, so the section is
- * accurate all year: "Apply now" while applications are open, and no action
- * the rest of the year.
  */
 export function Eligibility() {
-  const phase = usePhase()
-  const open = phase.id === "applications"
   const reduced = useReducedMotion()
   const [active, setActive] = React.useState(0)
   const [hovered, setHovered] = React.useState<number | null>(null)
@@ -91,22 +83,20 @@ export function Eligibility() {
           <SectionHeading
             title="Eligibility and how to apply"
             lede={
-              open
-                ? "Applications are open until 10 September. Check that you qualify, then apply in three steps."
-                : undefined
+              <>
+                Student applications run from 1 March to 4 April 2027.
+                <span className="mt-3 block">
+                  The fee is <strong className="font-medium text-foreground">{participationFee} per student</strong> to
+                  help cover Demo Day. After acceptance, you can{" "}
+                  <a href="#/students/fees" className="link-dim text-foreground">request a fee waiver</a>{" "}
+                  with proof of financial need.
+                </span>
+              </>
             }
           />
-          {open && (
-            <Reveal delay={0.2} className="mt-8">
-              <SlantLink
-                href={siteConfig.applicationFormUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Apply now
-              </SlantLink>
-            </Reveal>
-          )}
+          <Reveal delay={0.2} className="mt-8">
+            <SlantLink href="#/students/applying">How to apply</SlantLink>
+          </Reveal>
           <Reveal delay={0.25} className="mt-14 hidden justify-center lg:flex">
             <EligibilityStack items={criteria} active={active} />
           </Reveal>

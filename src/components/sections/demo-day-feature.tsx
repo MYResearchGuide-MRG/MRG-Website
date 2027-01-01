@@ -68,7 +68,7 @@ export function DemoDayFeature() {
             )}
           </div>
           <a href={`https://youtu.be/${videoId}`} target="_blank" rel="noopener noreferrer"
-            className="ml-auto flex min-h-11 w-fit items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground">
+            className="ml-auto flex min-h-11 w-fit items-center gap-1.5 text-xs text-muted-foreground link-dim">
             Watch on YouTube <ArrowUpRight size={13} aria-hidden />
           </a>
         </Reveal>

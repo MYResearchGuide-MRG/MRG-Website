@@ -36,8 +36,8 @@
 .pf-score-track { flex: 1; height: 4px; background: #262626; border-radius: 3px; overflow: hidden; }
 .pf-score-track > span { display: block; height: 100%; border-radius: inherit; background: #bababa; }
 .pf-overview-footer { display: flex; align-items: center; justify-content: flex-end; padding-top: 12px; margin-top: 24px; }
-.pf-overview-footer button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 13px; }
-.pf-overview-footer button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pf-overview-footer button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 13px; transition: opacity 200ms ease; }
+.pf-overview-footer button:hover { opacity: .78; }
 .pf-overview-section + .pf-overview-section { margin-top: 20px; }
 .pf-kind-list { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--pb-line); border-radius: 7px; background: #161616; }
 .pf-kind { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 9px 16px; border-radius: 4px; min-height: 40px; color: var(--pb-muted); font-size: 13px; }

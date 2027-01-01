@@ -11,6 +11,7 @@ import { Results } from "@/components/sections/results"
 import { ProjectsCatalogue } from "@/components/sections/projects"
 import { FeaturedPapers } from "@/components/sections/featured-papers"
 import { About } from "@/components/sections/about"
+import { CohortImpact, MentorGallery } from "@/components/sections/first-cohort"
 import { Eligibility } from "@/components/sections/eligibility"
 import { Testimonials } from "@/components/sections/testimonials"
 import { Faq } from "@/components/sections/faq"
@@ -193,13 +194,13 @@ function App() {
             <>
               <Hero />
               <Partners />
-              {/* What the programme is, then where it stands right now: the
-                  two things most visitors come to find out. */}
               <About />
-              <TimelineSection />
+              <CohortImpact />
+              <MentorGallery />
               <FeaturedPapers />
               <Testimonials />
               <Eligibility />
+              <TimelineSection />
               <Faq />
               <StayConnected />
             </>
@@ -208,7 +209,7 @@ function App() {
       )}
 
       <SiteFooter />
-      <DesignSwitch />
+      {route !== "students" && route !== "mentors" && <DesignSwitch />}
       <SignOutDialog
         open={signOutOpen}
         onOpenChange={(open) => { if (!signingOut) setSignOutOpen(open) }}

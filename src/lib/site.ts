@@ -17,7 +17,7 @@ export const siteConfig = {
   infopackUrl:
     "https://docs.google.com/document/d/1C1uiwF5dlF23-1afMXPaueQCmacDuIg-aePrMAQUzMY/edit?usp=sharing",
   codeOfConductUrl:
-    "https://docs.google.com/document/d/1gKMMqH_pu_H3xZAAuOzV-JVIZde9qhlnc1OBasOP1ho/edit?tab=t.0",
+    "https://docs.google.com/document/d/1gKMMqH_pu_H3xZAAuOzVJ-VIZde9qhlnc1OBasOP1ho/edit?usp=sharing",
 } as const
 
 /**
